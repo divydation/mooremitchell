@@ -9,7 +9,6 @@
   align-items: center;
   justify-content: center;
   gap: 5vw;
-  z-index: 100;
 }
 
 .footer > img {

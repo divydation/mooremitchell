@@ -39,6 +39,10 @@ body {
     width: 100dvw;
 }
 
+.navbar {
+  z-index: 1000;
+}
+
 
 .container {
   position: relative;
