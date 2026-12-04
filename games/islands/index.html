@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Islands</title>
-<link rel="icon" type="image/x-icon" href="islands.ico">
+<link rel="icon" href="https://mooremitchell.com/games/islands/islands.ico">
 <style>
 :root{--text:#111827;--mute:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;--tc:#1c7ed6;--pos:#15803d;--neg:#dc2626}
 *{box-sizing:border-box}
@@ -46,8 +46,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:24rem minmax(0,1fr) 
 .st{width:2rem;display:flex;flex-direction:column;align-items:center;gap:.05rem;line-height:1}
 .st b{font-size:.95rem;font-weight:800}
 .st.hasspec{position:relative}
-.st.hasspec b{background:linear-gradient(100deg,#b45309 0%,#b45309 30%,#fde047 42%,#fff 50%,#fde047 58%,#b45309 70%,#b45309 100%) 0 0/2.6rem 100% repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spShine 2.6s linear infinite}
-.st.hasspec i{position:absolute;font-style:normal;color:#f59e0b;font-size:.6rem;line-height:1;opacity:0;pointer-events:none;animation:spSpark 2.4s ease-in-out infinite}
+.st.hasspec b{background:linear-gradient(100deg,var(--sc) 0%,var(--sc) 30%,color-mix(in srgb,var(--sc) 45%,#fff) 42%,#fff 50%,color-mix(in srgb,var(--sc) 45%,#fff) 58%,var(--sc) 70%,var(--sc) 100%) 0 0/2.6rem 100% repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spShine 2.6s linear infinite}
+.st.hasspec i{position:absolute;font-style:normal;color:color-mix(in srgb,var(--sc) 60%,#fff);font-size:.6rem;line-height:1;opacity:0;pointer-events:none;animation:spSpark 2.4s ease-in-out infinite}
 .st.hasspec .sp1{top:-.2rem;left:0}.st.hasspec .sp2{top:30%;right:-.1rem;animation-delay:.8s}.st.hasspec .sp3{bottom:0;left:15%;animation-delay:1.6s}
 @keyframes spShine{from{background-position:0 0}to{background-position:2.6rem 0}}
 @keyframes spSpark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
@@ -148,6 +148,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:24rem minmax(0,1fr) 
 .inv .ctl button:disabled{opacity:.3}
 .inv .lv{min-width:2.8rem;text-align:center;font-weight:800;font-size:1.3rem}
 .inv .lv em{font-style:normal;color:var(--tc);font-size:.95rem;display:block;line-height:1}
+.ctl button{touch-action:manipulation;-webkit-user-select:none;user-select:none}.ctl button.holding{animation:holdg .45s linear forwards}@keyframes holdg{from{box-shadow:0 0 0 0 rgba(22,163,74,0)}to{box-shadow:0 0 0 .45rem rgba(22,163,74,.45);background:#bbf7d0}}
+.bkrow{margin:-.2rem 0 .5rem;text-align:center}.bkcap{font-size:.85rem;font-weight:700;color:#4b5563;margin-bottom:.3rem}.bkw{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.bkone{display:flex;flex-direction:column;align-items:center;font-size:.72rem;font-weight:700;color:#374151;max-width:4.6rem;line-height:1.1}
 .pts{display:flex;align-items:baseline;gap:.6rem}
 .pts b{font-size:3.2rem;line-height:1;color:var(--tc)}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;text-align:center}
@@ -190,6 +192,12 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:24rem minmax(0,1fr) 
 .trow{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:.8rem;padding:.5rem .7rem;margin-bottom:.5rem}
 .trow .num{font-weight:800;width:1.2rem;color:var(--mute)}
 .trow .iconbtn{border:2px solid var(--line);border-radius:.6rem;padding:.3rem}
+.botsel{font:inherit;padding:.45rem .5rem;border-radius:.5rem;border:2px solid var(--line);background:#fff}
+.botbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#111827;color:#fff;border-radius:.7rem;padding:.4rem .4rem .4rem .8rem;margin-bottom:.5rem;font-size:.95rem}
+.botbar button{width:auto;margin:0;padding:.35rem .8rem;border-radius:.5rem;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer}
+body.botturn #panel button:not(.botbar button),body.botturn #panel .opt{pointer-events:none}
+.botpick{outline:4px solid #f59f00!important;outline-offset:2px;background:#fff8e1!important;transform:scale(1.015)}
+.botb{font-size:1.15rem;margin-left:.3rem;line-height:1}
 .trow input[type=text]{flex:1;min-width:9rem;font:inherit;padding:.5rem .7rem;border-radius:.5rem;border:2px solid var(--line)}
 .trow input[type=color]{width:3rem;height:2.6rem;border:0;background:none;padding:0;cursor:pointer}
 .igrid{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.3rem;padding-top:.3rem}
@@ -291,6 +299,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:24rem minmax(0,1fr) 
 .ifact2{display:flex;gap:.9rem;align-items:center;border:2.5px solid #e5e7eb;border-radius:1.1rem;padding:.7rem}
 .ipic{flex:0 0 46%}.mpic{width:100%;height:auto;display:block;border-radius:.7rem}
 .itxt b{display:block;font-size:1.25rem;margin-bottom:.15rem}.itxt span{color:#4b5563;line-height:1.35}
+.itxt b.ctitle{display:flex;align-items:center;margin-bottom:.35rem}.cpk{gap:.6rem!important}.cpk .ifact2{padding:.4rem!important}.cpk .ipic{width:12rem!important;flex:none}.cpk .ifact2{font:inherit;text-align:left;cursor:pointer;border:2px solid #e5e7eb;background:#fff;transition:.12s}.cpk .ifact2:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 .4rem 1rem rgba(0,0,0,.12)}
+.itxt .ctitle .cl{color:#fff;background:#111827!important;font-size:1.5rem!important;line-height:1;padding:.14em .3em;margin-right:.02em;border-radius:.25em!important}
 .ibig{font-weight:900;font-size:1.5rem;line-height:1.15;color:#111827;margin:.1rem 0 .3rem}
 @media (max-width:900px){.ifacts2{grid-template-columns:1fr}}
 .ifacts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
@@ -366,7 +376,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:24rem minmax(0,1fr) 
 .tcard .tsts{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;text-align:center;margin-bottom:.9rem}.tcard .tsts div{display:flex;flex-direction:column;align-items:center;gap:.2rem}.tcard .tsts b{font-size:1.5rem}.tcard .tsts small{color:var(--mute);font-size:.75rem}
 .tcard .tdp{margin:.35rem 0}.tcard .tdp h4{margin:0 0 .15rem;font-size:.85rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .tcard .ta{display:flex;align-items:baseline;gap:.5rem;padding:.12rem 0}.tcard .ta b{font-size:1.05rem}.tcard .ta span.d{color:#6b7280;font-size:.85rem}
-.gtab.sp{gap:.4rem}.gtab.sp .gdept{padding:.4rem .5rem}.gtab.sp .gdept small{display:none}.gtab.sp .gcard{min-height:0;padding:.4rem .5rem;gap:.15rem}.gtab.sp .gcard .ge{font-size:1.5rem}.gtab.sp .gcard .gn{font-size:.95rem}.gtab.sp .gcard .gd{font-size:.76rem;line-height:1.2}.gtab.sp .gcard .gd div+div{margin-top:.1rem}.gtab.sp .glv{font-size:1.1rem}.gtab.sp .glv small{font-size:.85rem}.cls{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:1.35em;height:1.35em;padding:0 .2em;border-radius:.4em;color:#fff;font-weight:800;font-size:.8em;line-height:1}#clsBtn.hide{display:none}.clsname{display:inline-flex;align-items:center;padding:.25em .8em;border-radius:.6em;color:#fff;font-weight:800;font-size:1.3rem}.ctitle{display:flex;align-items:center;font-size:2.6rem;font-weight:800;line-height:1;color:#111827}.ctitle .cl{font-size:2.6rem!important;width:auto!important;height:auto!important;padding:.12em .28em;margin-right:.06em;border-radius:.22em!important}.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}.cdet{margin:.2rem 0 0;padding-left:1.1rem;text-align:left;color:#6b7280;font-size:.98rem;line-height:1.35}.cdet li{margin:.2rem 0}.csh{margin:0;font-size:1.15rem;font-weight:600;color:#111827;line-height:1.3}.ccard{border:3px solid #111827;border-radius:1rem;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}.ccard .cl{font-size:2.4rem;font-weight:800;color:#fff;background:#111827;border-radius:.6rem;width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center}.ccard b{font-size:1.3rem}.ccard p{margin:0;font-size:1.05rem;line-height:1.35;color:#374151}.bigcard{max-height:96vh;overflow:auto}.cbtn{background:#fff;border-color:var(--c)!important;cursor:pointer;font:inherit;color:inherit}.cbtn:hover{background:color-mix(in srgb,var(--c) 10%,#fff)}.cbtn .cl{background:var(--c)!important}
+.gtab.sp{gap:.4rem}.gtab.sp .gdept{padding:.4rem .5rem}.gtab.sp .gdept small{display:none}.gtab.sp .gcard{min-height:0;padding:.4rem .5rem;gap:.15rem}.gtab.sp .gcard .ge{font-size:1.5rem}.gtab.sp .gcard .gn{font-size:.95rem}.gtab.sp .gcard .gd{font-size:.76rem;line-height:1.2}.gtab.sp .gcard .gd div+div{margin-top:.1rem}.gtab.sp .glv{font-size:1.1rem}.gtab.sp .glv small{font-size:.85rem}.cls{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:1.35em;height:1.35em;min-width:1.35em;aspect-ratio:1/1;align-self:center;padding:0;border-radius:.4em;text-align:center;color:#fff;font-weight:800;font-size:.8em;line-height:1}#clsBtn.hide{display:none}.clsname{display:inline-flex;align-items:center;padding:.25em .8em;border-radius:.6em;color:#fff;font-weight:800;font-size:1.3rem}.ctitle{display:flex;align-items:center;font-size:2.6rem;font-weight:800;line-height:1;color:#111827}.ctitle .cl{font-size:2.6rem!important;width:auto!important;height:auto!important;padding:.12em .28em;margin-right:.06em;border-radius:.22em!important}.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}.cdet{margin:.2rem 0 0;padding-left:1.1rem;text-align:left;color:#6b7280;font-size:.98rem;line-height:1.35}.cdet li{margin:.2rem 0}.csh{margin:0;font-size:1.15rem;font-weight:600;color:#111827;line-height:1.3}.ccard{border:3px solid #111827;border-radius:1rem;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}.ccard .cl{font-size:2.4rem;font-weight:800;color:#fff;background:#111827;border-radius:.6rem;width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center}.ccard b{font-size:1.3rem}.ccard p{margin:0;font-size:1.05rem;line-height:1.35;color:#374151}.bigcard{max-height:96vh;overflow:auto}.cbtn{background:#fff;border-color:var(--c)!important;cursor:pointer;font:inherit;color:inherit}.cbtn:hover{background:color-mix(in srgb,var(--c) 10%,#fff)}.cbtn .cl{background:var(--c)!important}
 .cpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.cpick .cdet{font-size:.92rem}.cpick .csh{font-size:1.1rem}.cpick button{border:3px solid var(--c);border-radius:1rem;background:#fff;padding:.9rem .6rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;font:inherit}.cpick button:hover{background:color-mix(in srgb,var(--c) 12%,#fff)}.cpick .cl{font-size:2.4rem;font-weight:800;color:#fff;background:var(--c);border-radius:.6rem;width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center}.cpick b{font-size:1.3rem}.tm .cls{font-size:1.7em}.who .cls{font-size:1.3rem}.tbox .th .cls{font-size:1.6rem}.cpick small{color:#4b5563;font-size:1.05rem;line-height:1.3}.tbox{width:min(96vw,80rem)}.tbox .th{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}.tbox .th .nm{font-weight:800;font-size:2rem;flex:1}.tbox .th .chip2{font-size:1.6rem}.gcard.gspec{position:relative;overflow:hidden;border:3px solid var(--d);background:linear-gradient(135deg,color-mix(in srgb,var(--d) 10%,#fff),color-mix(in srgb,var(--d) 30%,#fff) 55%,color-mix(in srgb,var(--d) 14%,#fff));box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px color-mix(in srgb,var(--d) 45%,#fff),0 0 12px color-mix(in srgb,var(--d) 50%,transparent)}.gcard.gspec::after{content:'';position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:gshine 3.6s ease-in-out infinite;pointer-events:none}@keyframes gshine{0%,55%{left:-60%}100%{left:130%}}.gcard.gspec.locked{box-shadow:none}.gcard.gspec.locked::after{display:none}.gcard.locked{opacity:.35;filter:grayscale(1);border-style:dashed}
 </style>
 </head>
@@ -425,31 +435,30 @@ const IC={
  drop:'<path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/>',
  plus:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
  pine:'<path d="M12 2l6 9h-3l5 7h-7v4h-2v-4H4l5-7H6z"/>',
- flag:'<path d="M5 22V3"/><path d="M5 4h13l-3 4 3 4H5z"/>',
- flame:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-3 2-5 5-5 8-1-1-2-2-2-4-2 2-3 4-3 6 0 4 3 7 7 7z"/>',
- wave:'<path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4-1"/><path d="M2 16c3-3 5 3 8 0s5 3 8 0 3 0 4-1"/>',
- fish:'<path d="M2 12c4-6 11-6 15 0-4 6-11 6-15 0z"/><path d="M17 12l5-4v8z"/><circle cx="8" cy="11" r=".6"/>',
- snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>',
- key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M14 9l2 2"/>',
- castle:'<path d="M3 21V8h4v3h3V8h4v3h3V8h4v13z"/><path d="M10 21v-5h4v5"/>',
- gem:'<path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/>',
- bird:'<path d="M2 8c4 0 7 2 10 6 3-4 6-6 10-6-1 6-5 10-10 12C7 18 3 14 2 8z"/>',
- rocket:'<path d="M12 2c4 3 6 8 5 14H7C6 10 8 5 12 2z"/><circle cx="12" cy="10" r="2"/><path d="M7 14l-3 4 4-1M17 14l3 4-4-1M10 20l2 2 2-2"/>',
- cloud:'<path d="M7 18a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1-1 8z"/>',
- compass:'<circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/>',
- bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
- house:'<path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10"/>',
- ship:'<path d="M2 16l2 5h16l2-5z"/><path d="M12 16V3l7 10h-7M10 7 5 14h5"/>',
- gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
- tree:'<circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 22h6"/>',
- circle:'<circle cx="12" cy="12" r="9"/>',
- square:'<rect x="3" y="3" width="18" height="18" rx="3"/>',
- pentagon:'<path d="M12 2l10 7-4 13H6L2 9z"/>',
- eye:'<path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
- spark:'<path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/>',
- tent:'<path d="M2 21 12 3l10 18z"/><path d="M12 21v-7"/>'
+ octagon:'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/>',
+ pentagon:'<path d="M12 2l10 7.5-4 12.5H6L2 9.5z"/>',
+ square:'<rect x="3" y="3" width="18" height="18" rx="4"/>',
+ circle:'<circle cx="12" cy="12" r="10"/>',
+ spark:'<path d="M12 2c1.2 6 4 9 10 10-6 1-8.8 4-10 10-1.2-6-4-9-10-10 6-1 8.8-4 10-10z"/>',
+ pennant:'<path d="M3 3l18 9-18 9z"/>',
+ cloud:'<path d="M7 19a5 5 0 0 1-.6-10A6 6 0 0 1 18 10a4.5 4.5 0 0 1-.5 9z"/>',
+ fish:'<path d="M2 12c4-6 10-6 14 0-4 6-10 6-14 0zM16 12l6-5v10z"/>',
+ house:'<path d="M3 11 12 3l9 8v10H3z"/>',
+ arrow:'<path d="M12 2 22 13h-6v9H8v-9H2z"/>',
+ kite:'<path d="M12 2l8 8-8 12-8-12z"/>',
+ gem:'<path d="M6 4h12l4 6-10 12L2 10z"/>',
+ bell:'<path d="M12 2a6 6 0 0 0-6 6v6l-2 3h16l-2-3V8a6 6 0 0 0-6-6zM9 20a3 3 0 0 0 6 0z"/>',
+ castle:'<path d="M3 21V7h4v3h2V7h6v3h2V7h4v14z"/>',
+ dome:'<path d="M2 18a10 10 0 0 1 20 0z"/>',
+ hourglass:'<path d="M6 2h12v5l-5 5 5 5v5H6v-5l5-5-5-5z"/>',
+ trophy:'<path d="M6 3h12v6a6 6 0 0 1-12 0zM10 15h4v4h4v3H6v-3h4z"/>',
+ flag:'<path d="M4 2h2v20H4zM6 3h15l-4 5 4 5H6z"/>',
+ quarter:'<path d="M3 21V3a18 18 0 0 1 18 18z"/>',
+ pill:'<rect x="2" y="6" width="20" height="12" rx="6"/>',
+ bubble:'<path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>',
+ rtri:'<path d="M12 3c1 0 2 .6 2.5 1.5l7 12A3 3 0 0 1 19 21H5a3 3 0 0 1-2.5-4.5l7-12C10 3.6 11 3 12 3z"/>'
 };
-const LOGOS=['star','triangle','diamond','hexagon','shield','crown','bolt','moon','sun','mountain','leaf','heart','anchor','drop','plus','pine','flag','flame','wave','fish','snow','key','castle','gem','bird','rocket','cloud','compass','bell','house','ship','gear','tree','circle','square','pentagon','eye','spark','tent'];
+const LOGOS=['star','triangle','diamond','hexagon','shield','crown','bolt','moon','sun','mountain','leaf','heart','anchor','drop','plus','pine','octagon','pentagon','square','circle','spark','pennant','cloud','fish','house','arrow','kite','gem','bell','castle','dome','hourglass','trophy','flag','quarter','pill','bubble','rtri'];
 const COLORS=['#e5383b','#1c7ed6','#0ca678','#f59f00','#7048e8','#e64980','#74b816','#f76707'];
 const NAMES=['Aurelia','Brightmoor','Corvania','Dunmere','Eldoria','Falkenrea','Gallanti','Havenport'];
 const TNAMES=['Aldoria','Brenmar','Caldera','Dovnia','Estmere','Farrow','Gavland','Hesper','Ilmora','Jorvik','Kelda','Lunara','Marenn','Norvale','Ostrava','Pellam','Quenby','Rivane','Soldan','Tormund','Ulmere','Valdis','Westerly','Xandria','Yarrow','Zephra','Arkwell','Bellmoor','Corwen','Dunmore','Elmswick','Fenwyck','Grelland','Harrowgate','Ironvale','Jadeport','Kestrel','Lowmarch','Mistral','Northwick','Oakhaven','Pinehurst','Quillon','Ravenmoor','Stonehelm','Thistledown','Umberfell','Vexmoor','Wrenfield','Yewdale','Zanthe','Amberley','Blackmere','Cinderfall','Driftwood','Emberton','Frostholm','Goldcrest','Highmoor','Isenfell','Juniper','Kingsreach'];
@@ -495,7 +504,7 @@ function convertAbs(abs){
 }
 function migrate(s){
   if(s.map.terrs.some(x=>x.coast===undefined))markCoast(s.map);s.teams.forEach(t=>{t.borrowed=null});s.pace=s.pace||1;s.specOn=!!s.specOn;s.classOn=!!s.classOn;if(s.clearOn===undefined)s.clearOn=true;s.clearOn=!!s.clearOn;s.ver=20;if(s.decLeft==null)s.decLeft=0;s.decTotal=s.decTotal||1;s.opps=s.opps||null;s.hadOpp=!!s.hadOpp;s.edit=null;
-  s.teams.forEach(t=>{['tech','str','pro','edu'].forEach(k=>{t.stats[k]=Math.min(t.stats[k],s.specOn?Math.max(1,Math.round(40*s.pace)):Math.max(1,Math.round(30*s.pace)))});t.abs=convertAbs((t.abs||[]).filter(id=>AB[id]));t.recent=t.recent||[];t.offered=t.offered||{};t.sinceTax=t.sinceTax||0;t.nukeCd=t.nukeCd||0;if(t.scout===undefined)t.scout=null;t.gone=!!t.gone});
+  s.teams.forEach(t=>{['tech','str','pro','edu'].forEach(k=>{t.stats[k]=Math.min(t.stats[k],s.specOn?Math.max(1,Math.round(40*s.pace)):Math.max(1,Math.round(30*s.pace)))});t.abs=convertAbs((t.abs||[]).filter(id=>AB[id]));t.recent=t.recent||[];t.offered=t.offered||{};t.sinceTax=t.sinceTax||0;t.nukeCd=t.nukeCd||0;if(t.scout===undefined)t.scout=null;t.gone=!!t.gone;if(!BOTN[t.bot])t.bot=null});
   s.gid=Math.max(s.gid||0,...s.teams.map(t=>t.group+1));
   s.tinfo=s.tinfo||{inc:0,tap:0}
   return s;
@@ -525,10 +534,10 @@ function shapesClash(A,ax,ay,B,bx,by,gap){
   if(inPoly(bp,ax,ay)||inPoly(ap,bx,by))return true;
   return false;
 }
-const MAPDIM=z=>z==='large'?[1800,1700]:[1000,950];
+const MAPDIM=z=>z==='large'?[1800,1700]:z==='tiny'?[700,660]:[1000,950];
 function placeIslands(rng,size){
   const [MW,MH]=MAPDIM(size);
-  const base=size==='small'?[150,128,108,92,76]:size==='large'?[218,201,190,178,167,155,147,138,129,121,113,106,99,92]:[168,150,132,118,106,90,76];
+  const base=size==='tiny'?[112,104,96]:size==='small'?[150,128,108,92,76]:size==='large'?[218,201,190,178,167,155,147,138,129,121,113,106,99,92]:[168,150,132,118,106,90,76];
   let best=null;
   for(let attempt=0,sc=1;attempt<90;attempt++,sc*=.975){
     const shapes=base.map(r=>islandShape(rng,r*sc)),placed=[];let ok=true;
@@ -573,6 +582,13 @@ function clipHalf(poly,nx,ny,c){
   return out;
 }
 const CELL=5200,LANDW=0;
+/* tiny maps: an island must survive any single nuke (no country's blast covers it all) but fall to some pair of nukes */
+function nukeDomOK(L){
+  const ids=L.map(x=>x.id),nb=L.map(x=>new Set([x.id,...x.adj.filter(a=>ids.includes(a))]));
+  if(nb.some(n=>n.size===L.length))return false;
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(new Set([...nb[i],...nb[j]]).size===L.length)return true;
+  return false;
+}
 function genMap(seed,size){
   const rng=mulberry(seed),placed=placeIslands(rng,size),islands=[],terrs=[];
   const names=TNAMES.slice();for(let i=names.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
@@ -581,7 +597,9 @@ function genMap(seed,size){
     islands.push({d:'M'+poly.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L')+'Z'});
     const area=polyArea(poly),count=Math.max(2,Math.round(area/(CELL*(size==='large'?1.5:1))));
     const xs=poly.map(q=>q[0]),ys=poly.map(q=>q[1]),bb=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
-    const seeds=seedIsland(rng,poly,count,area,bb),base=terrs.length;
+    const base=terrs.length;let tries=0;
+    for(;;){terrs.length=base;
+    const seeds=seedIsland(rng,poly,size==='tiny'?5+Math.floor(rng()*3):count,area,bb);
     seeds.forEach((s,i)=>{
       let cell=[[bb[0]-20,bb[1]-20],[bb[2]+20,bb[1]-20],[bb[2]+20,bb[3]+20],[bb[0]-20,bb[3]+20]];
       seeds.forEach((o,j)=>{if(j===i)return;const nx=o[0]-s[0],ny=o[1]-s[1];cell=clipHalf(cell,nx,ny,nx*(s[0]+o[0])/2+ny*(s[1]+o[1])/2)});
@@ -601,6 +619,8 @@ function genMap(seed,size){
       let bd=1e18,pa=0,pb=0;
       for(let i=0;i<seeds.length;i++)for(let j=0;j<seeds.length;j++)if(comp[i]!==comp[j]){const d=Math.hypot(seeds[i][0]-seeds[j][0],seeds[i][1]-seeds[j][1]);if(d<bd){bd=d;pa=i;pb=j}}
       link(pa,pb);const from=comp[pb],to=comp[pa];for(let i=0;i<comp.length;i++)if(comp[i]===from)comp[i]=to;nc--;
+    }
+    if(size!=='tiny'||nukeDomOK(terrs.slice(base))||++tries>600)break;
     }
   });
   const [MW,MH]=MAPDIM(size);const mp={islands,terrs,w:MW,h:MH};markCoast(mp);return mp;
@@ -705,7 +725,7 @@ const ABL_CUR=[
  ['golden','edu',3,'🌟','Golden Age','Every 2 turns, pick a department: +3 points there and +1 in all the others, plus +0.5 stars. (Action step.) See the exact amounts on every option.','A golden age of learning could begin.',{learn:1}],
  ['boats','tech',1,'🚢','Ships','Attack any coastal country. (Landlocked countries still need a land route.)','Engineers can build a fleet of ocean-going ships.',{boats:1}],
  ['planes','tech',2,'✈️','Warplanes','Attack ANY country on the map, even across the sea. +20% attack strength against landlocked countries.','Engineers can build fast fighter planes.',{planes:1}],
- ['nuke','tech',3,'☢️','Nuclear Bomb','Every 2 turns, nuke ANY country: it is always captured. It and every country next to it get radiation (half defence). Costs money and 1.5 stars. A fully radiated island sinks. (Action step.)','Scientists say a nuclear weapon is within reach. The world will be horrified.',{nuke:1},-1.5,1500],
+ ['nuke','tech',3,'☢️','Nuclear Bomb','Every 2 turns, nuke ANY country: it is always captured. It and every country next to it get radiation (half defence). Costs money and 1.5 stars. A fully radiated island sinks (the last island shrinks instead). (Action step.)','Scientists say a nuclear weapon is within reach. The world will be horrified.',{nuke:1},-1.5],
  ['port','eco',1,'⚓','Trade Port','+$30M each turn. On your turn, take $10M from every other team.','Merchants want to build a giant trade port.',{inc:30,tap:10},.3],
  ['exch','eco',2,'📈','Stock Market','Earn DOUBLE the money from each country you own.','Bankers propose a national stock market.',{dbl:1},.3],
  ['buyout','eco',3,'💰','Buy Countries','+25% income. Buy any country outright for a fair price: guaranteed, no cooldown. (Action step.)','Your wealth is so great you could simply buy land.',{buy:1,incPct:.25}],
@@ -717,6 +737,14 @@ const ABL_CUR=[
  ['smear','pro',3,'🗞️','Campaign','Every 2 turns, choose a team to lose 2 stars. (Action step.)','Nothing in your nation escapes your message.',{smear:1}]
 ];
 ABL.push(['borrow','str',3,'🧠','Borrowed Genius','+1 decision every turn. Every 2 turns, use any other team\'s combat or action ability for the rest of the turn.','Your strategists have studied every rival\'s secrets.',{borrow:1,dec:1}]);
+const SHORT={
+ fort:'+10 attack and +10 defence.',army:'After a win, a chance to also capture a country next to it (more Military = better chance).',blitz:'Every 2 turns, attack with triple strength (win chance can reach 100%).',
+ schools:'Unlocks wise (🔒) decision options and shows a hint on every option.',uni:'+2 investment points every turn, and ▲▼ shown on every option.',golden:'Every 2 turns: +3 points in one department, +1 in the rest, and +0.5 stars.',
+ boats:'Attack any coastal country.',planes:'Attack any country on the map, even across the sea. +20% strength against landlocked countries.',nuke:'Every 2 turns, nuke any country: always captured, radiation on it and its neighbours. Costs money and 1.5 stars.',
+ port:'+$30M a turn, and take $10M from every other team.',exch:'Earn double the money from each country you own.',buyout:'+25% income. Buy any country outright for a fair price.',
+ war:'You get 2 decisions every turn.',double:'Take 2 actions every turn.',triple:'Take 3 actions every turn.',
+ narr:'Failed attacks still give you +0.5 stars.',media:'+1 star after the decision stage.',smear:'Every 2 turns, make a team lose 2 stars.'};
+const SSHORT={mil:'Attacks also hit every neighbouring country, each a flat 50/50.',eco:'Buy a whole island in one action for 10% less.',tech:'Every 2 turns, one of your countries is invincible until your next turn.',edu:'Once per turn, use any ability of another team, ignoring cooldowns.',str:'No cooldowns on any action.',pro:'Approval is locked at the maximum, permanently.'};
 const AB={};
 const mkAb=(a,leg)=>{AB[a[0]]={k:a[1],n:leg?99:a[2],ln:a[2],leg,e:a[3],name:a[4],desc:a[5],story:a[6],fx:(()=>{const f=Object.assign({},a[7]);delete f.floor;return f})(),a:a[8]||0,cost:a[9]}};
 ABL.forEach(a=>mkAb(a,true));ABL_CUR.forEach(a=>mkAb(a,false));
@@ -753,12 +781,22 @@ function inheritSpec(k,d){
   if(got.length&&G.specOn)pushNotice({big:true,emoji:SPEC[got[0]].e,title:`${esc(k.name)} gains a specialty!`,text:`${esc(k.name)} took over ${esc(d.name)}'s specialty: <b>${got.map(x=>SPEC[x].name).join(', ')}</b>.`});
 }
 const allUpgrades=(t,k)=>Object.keys(AB).filter(i=>AB[i].k===k&&!AB[i].leg).every(i=>t.abs.includes(i));
+function awardSpec(t,k){if(t.specUnlocked||specTaken(k))return;specs(t).push(k);t.specUnlocked=true;pushNotice({big:true,emoji:SPEC[k].e,title:`${esc(t.name)} unlocks a specialty!`,text:`<b>${SPEC[k].name}</b>: ${SPEC[k].desc}`})}
 function checkSpec(){
   if(!G.specOn||G.phase==='place'||G.edit)return;
   const L=specLvl(),c=[];
-  G.teams.forEach(t=>{if(t.out||t.gone||t.specUnlocked)return;MK.forEach(k=>{if(t.stats[k]>=L&&!specTaken(k)&&allUpgrades(t,k))c.push([t,k])})});
-  c.sort((a,b)=>b[0].stats[b[1]]-a[0].stats[a[1]]);
-  c.forEach(([t,k])=>{if(t.specUnlocked||specTaken(k))return;specs(t).push(k);t.specUnlocked=true;pushNotice({big:true,emoji:SPEC[k].e,title:`${esc(t.name)} unlocks a specialty!`,text:`<b>${SPEC[k].name}</b>: ${SPEC[k].desc}`})});
+  G.teams.forEach(t=>{if(t.out||t.gone||t.specUnlocked)return;const o=MK.filter(k=>t.stats[k]>=L&&!specTaken(k)&&allUpgrades(t,k));if(o.length)c.push([t,o])});
+  if(G.specPick){const t=G.teams[G.specPick.t],e=c.find(x=>x[0]===t);if(!e){G.specPick=null}else{G.specPick.opts=e[1];if(e[1].length===1){G.specPick=null;awardSpec(t,e[1][0])}else return}}
+  c.sort((a,b)=>Math.max(...b[1].map(k=>b[0].stats[k]))-Math.max(...a[1].map(k=>a[0].stats[k])));
+  c.forEach(([t,o])=>{if(t.specUnlocked)return;o=o.filter(k=>!specTaken(k));if(!o.length)return;if(o.length===1)awardSpec(t,o[0]);else if(!G.specPick)G.specPick={t:t.id,opts:o}});
+}
+function pickSpec(k){const sp=G.specPick;if(!sp||!sp.opts.includes(k))return;const t=G.teams[sp.t];G.specPick=null;closeModal();awardSpec(t,k);save();render()}
+function renderSpecPick(){
+  if(!G||!G.specPick||G.notice||G.edit)return;
+  const t=G.teams[G.specPick.t];if(!t)return;
+  const m=$('#modal');m.onclick=null;
+  m.innerHTML=`<div class="mcard bigcard" style="text-align:center;width:min(96vw,64rem);padding:2rem 2.4rem"><div class="who" style="justify-content:center">${svg(t.icon,3,t.color,.15)}<div class="nm" style="font-size:2rem">${esc(t.name)}</div></div><h2>Choose your specialty</h2><p class="mute">You qualified for more than one. Pick the one you want. You only get one.</p><div class="opts" style="grid-template-columns:repeat(${Math.min(3,G.specPick.opts.length)},minmax(0,1fr))">${G.specPick.opts.map(k=>`<button class="opt" onclick="pickSpec('${k}')"><div class="ol"><span class="emo">${SPEC[k].e}</span>${SPEC[k].name}</div><div class="os">${SPEC[k].desc.replace(' (Action step.)','')}</div></button>`).join('')}</div></div>`;
+  m.classList.add('on');
 }
 /* ===== classes (optional add-on) ===== */
 const CLS={
@@ -1356,7 +1394,13 @@ function nextOpp(){
 
 /* ================= INVEST ================= */
 const allocLeft=t=>hasClass(t,'ana')?0:pointsFor(t)-MK.reduce((s,k)=>s+G.alloc[k],0);
+let HOLD={t:0,at:0};
+function holdStart(k,ev){clearTimeout(HOLD.t);const b=ev.currentTarget;if(b.disabled)return;b.classList.add('holding');HOLD.t=setTimeout(()=>{HOLD.at=Date.now();fillAlloc(k)},450)}
+function holdEnd(){clearTimeout(HOLD.t);document.querySelectorAll('.ctl button.holding').forEach(b=>b.classList.remove('holding'))}
+document.addEventListener('pointerup',holdEnd);document.addEventListener('pointercancel',holdEnd);
+function fillAlloc(k){const t=cur();if(!t||G.phase!=='invest'||hasClass(t,'ana'))return;const n=Math.min(allocLeft(t),capOf(k,t)-t.stats[k]-G.alloc[k]);if(n>0){G.alloc[k]+=n;render()}}
 function adjAlloc(k,d){
+  if(d>0&&Date.now()-HOLD.at<600)return;
   const t=cur();if(G.phase!=='invest'||hasClass(t,'ana'))return;
   if(d>0&&allocLeft(t)<=0)return;
   if(d>0&&t.stats[k]+G.alloc[k]>=capOf(k,t))return;
@@ -1421,11 +1465,12 @@ function battle(t,terr,nuke,boost){
   const a=Math.pow(A+1,1.6),d=Math.pow(D+1,1.6);
   return{A,D,scouted:sc,fas,p:nuke?1:clamp(a/(a+d),.05,fx(t,'blitz')>0?1:.95)};
 }
-const setAct=a=>{G.act=a;render()};
-function useAct(){G.actsLeft=(G.actsLeft==null?1:G.actsLeft)-1}
+const setAct=a=>{if(a&&a.mode==='menu'){const t=cur();if(t&&t.borrowed&&t.borrowed.intel){t.borrowed=null;t.intelRound=null}}G.act=a;render()};
+function useAct(){const ct=cur();if(ct&&ct.borrowed&&ct.borrowed.intel)ct.borrowed=null;G.actsLeft=(G.actsLeft==null?1:G.actsLeft)-1}
 function startPick(kind){if(G.phase!=='action')return;if(!tgtList(cur(),kind).length)return;setAct({mode:'pick',kind,nuke:kind==='nuke'})}
 function startAttack(nuke){startPick(nuke?'nuke':'attack')}
 function clickTerr(id){
+  if(document.body.classList.contains('botturn')&&!BOT.go)return;
   const E=G.edit;
   if(E){
     const terr=G.map.terrs[id];if(terr.sunk)return;
@@ -1438,22 +1483,26 @@ function clickTerr(id){
   setAct({mode:'confirm',kind,nuke:kind==='nuke',target:id});
 }
 let FORCE=null,SPIN=false;
-function wheelSvg(p){
+function wheelSvg(p,sz=150,aid='wArrow',mg='.3rem 0 .5rem'){
   const R=62,c=70,pt=a=>[(c+R*Math.sin(a)).toFixed(2),(c-R*Math.cos(a)).toFixed(2)];
   let body;
   if(p>=.999)body=`<circle cx="${c}" cy="${c}" r="${R}" fill="#09a678"/>`;
   else if(p<=.001)body=`<circle cx="${c}" cy="${c}" r="${R}" fill="#e5383b"/>`;
   else{const a=p*Math.PI*2,e=pt(a),big=p>.5?1:0;
     body=`<circle cx="${c}" cy="${c}" r="${R}" fill="#e5383b"/><path d="M${c},${c}L${c},${c-R}A${R},${R} 0 ${big} 1 ${e[0]},${e[1]}Z" fill="#09a678"/>`}
-  return `<div style="display:flex;justify-content:center;margin:.3rem 0 .5rem"><svg viewBox="0 0 140 140" width="150" height="150"><circle cx="${c}" cy="${c}" r="${R+3}" fill="#fff" stroke="#111827" stroke-width="3"/>${body}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#fff" stroke-width="2"/><g id="wArrow" style="transform-origin:70px 70px"><path d="M70,70L64,34L70,6L76,34Z" fill="#111827" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g><circle cx="${c}" cy="${c}" r="9" fill="#111827" stroke="#fff" stroke-width="3"/></svg></div>`;
+  return `<div style="display:flex;justify-content:center;margin:${mg}"><svg viewBox="0 0 140 140" width="${sz}" height="${sz}"><circle cx="${c}" cy="${c}" r="${R+3}" fill="#fff" stroke="#111827" stroke-width="3"/>${body}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#fff" stroke-width="2"/><g id="${aid}" class="${aid==='wArrow'?'':'bkA'}" style="transform-origin:70px 70px"><path d="M70,70L64,34L70,6L76,34Z" fill="#111827" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g><circle cx="${c}" cy="${c}" r="9" fill="#111827" stroke="#fff" stroke-width="3"/></svg></div>`;
 }
+let BKR={};
+function bkWheels(t,terr){const L=bkNeighbours(t,terr);if(!L.length)return '';
+  return `<div class="bkrow"><div class="bkcap">💥 Blitzkrieg: every neighbour gets its own 50/50 spin, even if the main spin fails</div><div class="bkw">${L.map(y=>`<div class="bkone">${wheelSvg(.5,50,'bk'+y.id,'0')}<small>${esc(y.name)}</small></div>`).join('')}</div></div>`}
 function spinAttack(){
   const a=G.act;if(!a||a.mode!=='confirm'||SPIN)return;
   const t=cur(),terr=G.map.terrs[a.target],kd=kindOf(a),b=battle(t,terr,false,kd==='blitz'?3:1),r=Math.random(),arrow=$('#wArrow');
   if(!arrow){doAttack();return}
+  BKR={};document.querySelectorAll('.bkA').forEach((el,i)=>{const id=+el.id.slice(2),q=Math.random();BKR[id]=q;el.style.transition=`transform ${1.6+i*.15}s cubic-bezier(.2,.75,.25,1)`;void el.getBoundingClientRect();el.style.transform=`rotate(${720+q*360}deg)`});
   SPIN=true;FORCE=r;document.querySelectorAll('#panel button').forEach(x=>x.disabled=true);
   arrow.style.transition='transform 2s cubic-bezier(.2,.75,.25,1)';void arrow.getBoundingClientRect();arrow.style.transform=`rotate(${720+r*360}deg)`;
-  setTimeout(()=>{SPIN=false;doAttack()},2150);
+  setTimeout(()=>{SPIN=false;doAttack()},2300);
 }
 let CONF=null;
 function mkConf(terr){
@@ -1489,7 +1538,8 @@ function doAttack(){
   if(hasSpec(t,'mil')&&(kd==='attack'||kd==='blitz')){
     const took=[],missed=[];G.flash=G.flash||[];
     bkNeighbours(t,terr).forEach(y=>{
-      if(Math.random()<.5){const d2=y.owner==null?null:G.teams[y.owner];y.owner=t.id;G.flash.push(y.id);t.money+=Math.round(15*sc*(1+fx(t,'loot'))*econMult(t));if(d2){d2.money=Math.max(0,d2.money-Math.round(10*sc));setAppr(d2,d2.approval-.75)}gone.push(d2);took.push(y.name)}else missed.push(y.name)});
+      const bq=BKR[y.id]!=null?BKR[y.id]:Math.random();
+      if(bq<.5){const d2=y.owner==null?null:G.teams[y.owner];y.owner=t.id;G.flash.push(y.id);t.money+=Math.round(15*sc*(1+fx(t,'loot'))*econMult(t));if(d2){d2.money=Math.max(0,d2.money-Math.round(10*sc));setAppr(d2,d2.approval-.75)}gone.push(d2);took.push(y.name)}else missed.push(y.name)});
     if(took.length)res.lines.push(`💥 Blitzkrieg captured ${took.join(', ')}!`);
     if(missed.length)res.lines.push(`Blitzkrieg failed against ${missed.join(', ')}.`);
   }
@@ -1530,15 +1580,31 @@ function nukeStrike(){
   rad.forEach(id=>{terrs[id].rad=true});
   if(kill)lines.push(`💥 ${target.name} was already radioactive, so it was DESTROYED and removed from the map.`);
   lines.push(`☢️ Radiation now covers ${rad.size} countries. Their defence is halved.`);
-  const sunk=[],sunkI=[];
+  let cleared=false;const sunk=[],sunkI=[],shrunk=[],liveCount=G.map.islands.filter((_,ii)=>terrs.some(x=>x.isl===ii&&!x.sunk)).length;
   G.map.islands.forEach((is,ii)=>{
     const rem=terrs.filter(x=>x.isl===ii&&!x.sunk);if(!rem.length)return;
-    if(rem.every(x=>x.rad)){sunkI.push({d:is.d,cells:rem.map(x=>x.d)});rem.forEach(x=>{x.sunk=true;x.owner=null;sunk.push(x.name)})}
+    const inland=rem.filter(x=>!x.coast);
+    if(rem.every(x=>x.rad)&&liveCount===1){
+      if(inland.length){
+        const coastal=rem.filter(x=>x.coast);
+        coastal.forEach(x=>{x.sunk=true;x.owner=null;sunk.push(x.name)});
+        rem.forEach(x=>{x.rad=false});
+        coastal.forEach(x=>x.adj.forEach(n=>{if(!terrs[n].sunk)terrs[n].coast=true}));
+        shrunk.push(ii);
+        sunkI.push({d:is.d,cells:coastal.map(x=>x.d).concat(kill&&target.isl===ii?[target.d]:[]),partial:true});
+      }else{
+        rem.forEach(x=>{x.rad=false});cleared=true;
+        if(kill&&target.isl===ii)sunkI.push({d:is.d,cells:[target.d],partial:true});
+      }
+    }
+    else if(rem.every(x=>x.rad)){sunkI.push({d:is.d,cells:rem.map(x=>x.d)});rem.forEach(x=>{x.sunk=true;x.owner=null;sunk.push(x.name)})}
     else if(kill&&target.isl===ii)sunkI.push({d:is.d,cells:[target.d],partial:true});
   });
   NUKE={t0:Date.now(),x:target.x,y:target.y,sunkI,end:5200};setTimeout(shakeMap,30);
-  if(sunkI.some(q=>!q.partial))CAMDELAY=3300;
-  if(sunk.length)lines.push(`🌊 Sunk beneath the waves: ${sunk.join(', ')}`);
+  shrunk.forEach(ii=>splitIsland(ii));
+  if(sunkI.some(q=>!q.partial)||shrunk.length)CAMDELAY=3300;
+  if(cleared)lines.push(`🌊 The last island was fully radioactive, but every country is on the coast, so nothing could sink without ending the game. All radiation was cleared instead.`);
+  if(sunk.length)lines.push(shrunk.length?`🌊 The last island shrank! Destroyed: ${sunk.join(', ')}. Radiation on the island was cleared.`:`🌊 Sunk beneath the waves: ${sunk.join(', ')}`);
   G.flash=kill?[]:[target.id];
   G.teams.forEach(tm=>{if(!tm.out&&!tm.gone&&!tm.last&&!terrs.some(x=>x.owner===tm.id)){const r=knockOut(tm);lines.push(r==='last'?`${tm.name} lost all their land, but Theocracy gives them one last turn!`:`${tm.name} has been eliminated!`);if(r==='out'&&tm!==t)inheritSpec(t,tm)}});
   winCheck();useAct();
@@ -1574,7 +1640,17 @@ const intelAbs=(o,t)=>borrowable(o).filter(id=>!t.abs.includes(id));
 const intelTeams=t=>G.teams.filter(x=>x.id!==t.id&&!x.out&&!x.gone&&intelAbs(x,t).length);
 const intelOk=t=>hasSpec(t,'edu')&&(hasSpec(t,'str')||t.intelRound!==G.round)&&intelTeams(t).length>0;
 function startIntel(){const t=cur();if(G.phase==='action'&&intelOk(t))setAct({mode:'intelTeam'})}
-function doIntel(id){const t=cur();t.borrowed={id,round:G.round,intel:true};t.intelRound=G.round;setAct({mode:'menu'})}
+function doIntel(id){const t=cur();t.borrowed={id,round:G.round,intel:true};t.intelRound=G.round;
+  const f=AB[id].fx,go=k=>{if(tgtList(t,k).length){setAct({mode:'pick',kind:k,nuke:k==='nuke'});return true}return false};
+  let ok=false;
+  if(f.learn)ok=(setAct({mode:'eduPick'}),true);
+  else if(f.smear)ok=(setAct({mode:'smearPick'}),true);
+  else if(f.nuke)ok=go('nuke');
+  else if(f.blitz)ok=go('blitz');
+  else if(f.buy)ok=go('buy');
+  else if(f.scout)ok=go('scout');
+  else ok=go('attack');
+  if(!ok)setAct({mode:'menu'})}
 const smearTargets=t=>G.teams.filter(x=>!x.out&&!x.gone&&x.group!==t.group&&!hasSpec(x,'pro'));
 function doClear(){
   const t=cur(),a=G.act;if(a.mode!=='confirm')return;
@@ -1666,15 +1742,255 @@ function startTurn(){
   render();
 }
 
+/* ================= BOT PLAYERS ================= */
+const BOTN={easy:'Easy',normal:'Normal',hard:'Hard'};
+let BOT={t:0,pend:null,hi:null,plan:null,sig:'',n:0,go:false};
+const isBot=t=>!!(t&&t.bot&&BOTN[t.bot]&&!t.gone);
+const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+function botWho(){
+  if(!G||!G.teams||!G.map||G.won)return null;
+  const su=$('#setup');if(su&&!su.classList.contains('hide'))return null;
+  const ed=$('#editor');if(G.edit||(ed&&!ed.classList.contains('hide')))return null;
+  const t=cur();if(!t)return null;
+  if(G.notice)return isBot(t)?t:null;
+  if(G.specPick){const s=G.teams[G.specPick.t];return isBot(s)?s:null}
+  if(G.classOn&&!t.cls&&!t.out)return isBot(t)?t:null;
+  const m=$('#modal');if(m&&m.classList.contains('on'))return null;
+  if(G.phase==='action'&&G.act&&G.act.mode==='allyAsk'){const o=G.teams[G.act.target];return isBot(o)?o:null}
+  return isBot(t)?t:null;
+}
+function botSched(){
+  const w=botWho();
+  document.body.classList.toggle('botturn',!!w);
+  if(!w){clearTimeout(BOT.t);BOT.t=0;BOT.pend=null;BOT.hi=null;BOT.plan=null;return}
+  if(BOT.t)return;
+  BOT.t=setTimeout(()=>{BOT.t=0;botTick()},G.notice?2600:1000);
+}
+function botMark(){
+  document.querySelectorAll('.botpick').forEach(e=>e.classList.remove('botpick'));
+  if(BOT.hi){const e=document.querySelector(BOT.hi);if(e)e.classList.add('botpick')}
+}
+function botShow(sel,fn){BOT.hi=sel;BOT.pend=fn;botMark();botSched()}
+function botTakeOver(){const w=botWho();if(w){w.bot=null;BOT.pend=null;BOT.hi=null;BOT.plan=null;save();render()}}
+function botTick(){
+  const w=botWho();if(!w){BOT.pend=null;return}
+  if(SPIN){botSched();return}
+  const sig=[G.phase,G.act&&G.act.mode,G.turn,G.round,G.sel,G.decLeft,G.actsLeft,G.ev&&G.ev.res?1:0,G.opps&&G.opps.length,G.oppRes,BOT.pend?1:0].join('|');
+  BOT.n=sig===BOT.sig?BOT.n+1:0;BOT.sig=sig;
+  try{
+    if(BOT.n>=3&&!BOT.pend){BOT.n=0;botForce(w);return}
+    if(G.notice){G.notice=(G.noticeQ&&G.noticeQ.shift())||null;closeModal();if(G.notice)renderNotice();else{renderClassPick();renderSpecPick()}save();render();return}
+    if(G.specPick){pickSpec(botSpec(w,G.specPick.opts));return}
+    if(G.classOn&&!w.cls&&!w.out&&w===cur()){pickClass(botClass(w));return}
+    if(BOT.pend){const f=BOT.pend;BOT.pend=null;BOT.hi=null;f();return}
+    const t=cur();
+    if(G.phase==='place')botPlace(t);
+    else if(G.phase==='event')botEvent(t);
+    else if(G.phase==='opp')botOpp(t);
+    else if(G.phase==='invest')botInvest(t);
+    else if(G.phase==='action')botAction(w,t);
+    else botForce(w);
+  }catch(e){console.error('bot',e);try{botForce(w)}catch(e2){console.error(e2)}}
+  botSched();
+}
+setInterval(()=>{try{if(G&&!BOT.t&&botWho())botSched()}catch(e){}},1500);
+function botForce(w){
+  BOT.pend=null;BOT.hi=null;BOT.plan=null;const t=cur();
+  if(G.act&&G.act.mode==='allyAsk'){answerAlly(false);return}
+  if(G.phase==='place'){placeRandom();return}
+  if(G.phase==='event'){if(G.ev.res){(G.decLeft||0)>0?nextDecision():toOpps()}else{const c=evDef(t,G.ev).choices;let i=c.findIndex(x=>!(x.need&&!hasAb(t,'schools'))&&!(x.cost&&t.money<x.cost));pickChoice(Math.max(0,i))}return}
+  if(G.phase==='opp'){G.opps&&G.opps.length?nextOpp():toInvest();return}
+  if(G.phase==='invest'){const a=botAlloc(t);MK.forEach(k=>G.alloc[k]=a[k]||0);if(allocLeft(t)>0)G.alloc.eco+=allocLeft(t);confirmInvest();return}
+  nextTurn();
+}
+const botLead=t=>{const o=G.teams.filter(x=>!x.out&&!x.gone&&x.group!==t.group);if(!o.length)return 0;const m=lands(t).length,a=o.reduce((s,x)=>s+lands(x).length,0)/o.length;return m>a+1?1:m<a-1?-1:0};
+const botRivals=t=>G.teams.filter(x=>!x.out&&!x.gone&&x.group!==t.group);
+/* ---- start position ---- */
+function botPlace(t){
+  if(G.sel!=null){placeConfirm();return}
+  const fr=G.map.terrs.filter(x=>x.owner==null&&!x.sunk);if(!fr.length)return;
+  let id;
+  if(t.bot==='easy')id=pick(fr).id;
+  else{
+    const mine=G.map.terrs.filter(x=>x.owner!=null);
+    const sc=fr.map(c=>{const free=c.adj.filter(i=>G.map.terrs[i].owner==null&&!G.map.terrs[i].sunk).length,sz=G.map.terrs.filter(x=>x.isl===c.isl).length,d=mine.length?Math.min(...mine.map(k=>Math.hypot(k.x-c.x,k.y-c.y))):200;
+      return{c,v:t.bot==='hard'?free*2+sz*.25+Math.min(d,300)*.03+gauss()*.5:free+Math.min(d,300)*.01+gauss()*3}});
+    sc.sort((a,b)=>b.v-a.v);id=sc[0].c.id;
+  }
+  G.sel=id;render();
+}
+const botClass=t=>{const ks=Object.keys(CLS).filter(k=>k!=='pac');return t.bot==='hard'?pick(['fas','fas','dem','com']):t.bot==='normal'?pick(['fas','dem','com','theo']):pick(ks)};
+const botSpec=(t,o)=>{if(t.bot==='hard'){for(const k of['str','mil','eco','tech','edu','pro'])if(o.includes(k))return k}return pick(o)};
+/* ---- decisions ---- */
+function botChoice(t,ch){
+  const ok=ch.map((c,i)=>i).filter(i=>{const c=ch[i];return !(c.need&&!hasAb(t,'schools'))&&!(c.cost&&t.money<c.cost)});
+  if(!ok.length)return 0;
+  const W=locked5(t)?0:t.approval<2?90:t.approval>4?25:50;
+  const sc=ok.map(i=>{
+    const o=ch[i].out.map(x=>{const r=adjOut(t,x);let st=0;if(x.s)for(const k in x.s)st+=x.s[k]*12;if(x.ab)st+=40;return{p:x.p,v:r.da*W+r.dm+st}});
+    const ev=o.reduce((s,x)=>s+x.p*x.v,0),mx=Math.max(...o.map(x=>x.v)),sd=Math.sqrt(o.reduce((s,x)=>s+x.p*(x.v-ev)*(x.v-ev),0)),risk=o.filter(x=>x.v<0).reduce((s,x)=>s+x.p,0);
+    return{i,ev,mx,sd,risk}});
+  if(t.bot==='easy'){if(chance(.3))return pick(ok);return sc.sort((a,b)=>b.mx-a.mx)[0].i}
+  if(t.bot==='normal')return sc.map(s=>({i:s.i,v:s.ev+gauss()*(Math.abs(s.ev)*.35+8)})).sort((a,b)=>b.v-a.v)[0].i;
+  const lead=botLead(t),k=lead>0?.6:lead<0?-.25:.2,low=t.approval<1.6&&!locked5(t);
+  return sc.map(s=>({i:s.i,v:s.ev-k*s.sd-(low?s.risk*40:0)})).sort((a,b)=>b.v-a.v)[0].i;
+}
+function botEvent(t){
+  if(G.ev.res){(G.decLeft||0)>0?nextDecision():toOpps();return}
+  const i=botChoice(t,evDef(t,G.ev).choices);
+  botShow(`#panel .opt[onclick="pickChoice(${i})"]`,()=>pickChoice(i));
+}
+function botOpp(t){
+  if(!G.opps||!G.opps.length){toInvest();return}
+  if(G.oppRes){nextOpp();return}
+  const id=G.opps[0],a=AB[id],cost=abCost(t,a),left=t.money-cost;
+  let take=t.money>=cost;
+  if(take){
+    if(t.bot==='easy')take=chance(.5);
+    else if(t.bot==='normal')take=left>=30||chance(.3);
+    else take=left>=Math.min(60,t.money*.25)||['nuke','planes','boats','buyout'].includes(id)&&left>=0;
+    if(t.bot==='hard'&&a.a<0&&t.approval<1.8)take=false;
+  }
+  botShow(take?'#panel .opt[onclick="takeOpp()"]':'#panel .opt[onclick="nextOpp()"]',()=>take?takeOpp():nextOpp());
+}
+function botAlloc(t){
+  const n=allocLeft(t),a={mil:0,edu:0,tech:0,eco:0,str:0,pro:0},can=k=>t.stats[k]+a[k]<capOf(k,t),lvl=t.bot;
+  if(n<=0)return a;
+  if(lvl==='easy'){for(let i=0;i<n;i++){const ks=MK.filter(can);a[pick(ks)]++}return a}
+  const W={mil:1.3,eco:1.1,tech:1,edu:.85,str:.8,pro:.7},hard=lvl==='hard',SP=G.specOn?specLvl():0;
+  const nxt=k=>{const l=Object.keys(AB).filter(i=>AB[i].k===k&&!AB[i].leg&&!hasAb(t,i)).sort((x,y)=>AB[x].n-AB[y].n)[0];return l?{id:l,req:abReq(AB[l])}:null};
+  let thr=0;if(hard){const rs=botRivals(t);if(rs.length)thr=Math.max(...rs.map(r=>atk(r)))-dfn(t)}
+  let tgtDef=0;if(hard){const tg=targets(t,false);if(tg.length)tgtDef=Math.min(...tg.map(x=>battle(t,x,false).D))}
+  let left=n,guard=0;
+  while(left>0&&guard++<400){
+    const ks=MK.filter(can);if(!ks.length){a.eco+=left;break}
+    let best=null;
+    ks.forEach(k=>{
+      const have=t.stats[k]+a[k],nx=nxt(k);let s=W[k]*.3,take=1;
+      if(nx&&nx.req-have>0&&nx.req-have<=left){
+        const d=nx.req-have,c=abCost(t,AB[nx.id]),aff=t.money>=c*.5?1:.6;
+        s=W[k]*(10*aff*(['nuke','planes','boats','buyout'].includes(nx.id)?1.4:1))/d;take=d;
+      }else if(!nx&&SP&&!t.specUnlocked&&!specTaken(k)&&have<SP&&SP-have<=left){const d=SP-have;s=W[k]*9/d;take=d}
+      if(hard&&k==='mil'){if(thr>0)s+=Math.min(2,thr/10);if(tgtDef&&tgtDef>atk(t)+have-t.stats.mil&&tgtDef-(atk(t)+have-t.stats.mil)<=left)s+=1}
+      s*=lvl==='normal'?(.5+Math.random()):1;
+      if(!best||s>best.s)best={k,s,take}
+    });
+    const give=Math.max(1,Math.min(left,best.take,capOf(best.k,t)-t.stats[best.k]-a[best.k]));
+    a[best.k]+=give;left-=give;
+  }
+  return a;
+}
+function botInvest(t){
+  const left=allocLeft(t);
+  if(left>0){const a=botAlloc(t);MK.forEach(k=>G.alloc[k]=a[k]||0);if(allocLeft(t)>0)G.alloc.eco+=allocLeft(t);render();return}
+  confirmInvest();
+}
+/* ---- actions ---- */
+function botValue(t,x,boost){
+  const p=battle(t,x,false,boost).p,own=x.owner==null?null:G.teams[x.owner];
+  let v=own?1.3:1;
+  const ls=G.map.terrs.filter(y=>y.isl===x.isl&&!y.sunk);
+  if(ls.every(y=>y.id===x.id||y.owner===t.id))v+=2;
+  if(own){if(own.capital===x.id)v+=.5;if(lastLand(x))v+=1.5;if(t.bot==='hard'){const mx=Math.max(...G.teams.filter(z=>!z.out&&!z.gone).map(z=>lands(z).length));if(lands(own).length>=mx)v+=.6;const rs=botRivals(t),thr=Math.max(...rs.map(r=>atk(r)));if(own&&atk(own)>=thr)v+=.4}}
+  return{p,v,ev:p*v-(1-p)*.8};
+}
+function botBest(t,kind,boost){
+  const L=tgtList(t,kind);if(!L.length)return null;
+  const sc=L.map(x=>Object.assign({x},botValue(t,x,boost)));
+  if(t.bot==='easy'){return chance(.6)?pick(sc):sc.sort((a,b)=>b.v-a.v)[0]}
+  sc.forEach(s=>s.k=s.ev+(t.bot==='normal'?gauss()*.35:0));
+  sc.sort((a,b)=>b.k-a.k);return sc[0];
+}
+function botNukeTarget(t){
+  const L=tgtList(t,'nuke');if(!L.length)return null;
+  if(t.bot==='easy')return pick(L);
+  const sc=L.filter(x=>x.owner!=null).map(x=>{const own=G.teams[x.owner],on=x.adj.filter(i=>G.map.terrs[i].owner===t.id).length;let v=terrDef(x)+(lastLand(x)?30:0)-on*9-(x.rad?12:0);if(t.bot==='hard'){if(lands(own).length>=Math.max(...G.teams.filter(z=>!z.out&&!z.gone).map(z=>lands(z).length)))v+=6}else v+=gauss()*6;return{x,v}});
+  sc.sort((a,b)=>b.v-a.v);return sc.length&&sc[0].v>(t.bot==='hard'?10:2)?sc[0].x:null;
+}
+function botAction(w,t){
+  const a=G.act,m=a.mode;
+  if(m==='allyAsk'){const o=G.teams[a.target],me=w;let ok;
+    if(me.bot==='easy')ok=chance(.5);else{const s=x=>stat(x,'mil')+stat(x,'eco'),mx=Math.max(...G.teams.filter(z=>!z.out&&!z.gone).map(s));ok=me.bot==='normal'?s(o)>=s(me)*.8:(s(o)>=s(me)*.9&&s(o)<mx)||s(me)<mx*.6}
+    answerAlly(ok);return}
+  if(m==='result'||m==='msg'||m==='allyRes'){BOT.plan=null;(G.actsLeft||0)>0?setAct({mode:'menu'}):nextTurn();return}
+  if(m==='pick'){
+    const kind=kindOf(a),L=tgtList(t,kind);let id=BOT.plan&&L.some(x=>x.id===BOT.plan.id)?BOT.plan.id:null;
+    if(id==null){const b=['nuke'].includes(kind)?{x:botNukeTarget(t)}:['attack','blitz'].includes(kind)?botBest(t,kind,kind==='blitz'?3:1):{x:botSimple(t,kind)};id=b&&b.x?b.x.id:null}
+    if(id==null){setAct({mode:'menu'});return}
+    BOT.go=true;try{clickTerr(id)}finally{BOT.go=false}return}
+  if(m==='confirm'){
+    const kd=kindOf(a);
+    if(kd==='attack'||kd==='blitz')spinAttack();
+    else if(kd==='nuke')doAttack();else if(kd==='buy')doBuy();else if(kd==='island')doIslandBuy();else if(kd==='dome')doDome();else if(kd==='scout')doScout();else if(kd==='clear')doClear();else setAct({mode:'menu'});
+    return}
+  if(m==='eduPick'){doLearn(t.bot==='hard'?botGoldDept(t):t.bot==='normal'?pick(['mil','eco','tech']):pick(MK));return}
+  if(m==='smearPick'){const L=smearTargets(t);if(!L.length){setAct({mode:'menu'});return}const o=t.bot==='easy'?pick(L):L.slice().sort((x,y)=>y.approval-x.approval)[0];doSmear(o.id);return}
+  if(m!=='menu'){setAct({mode:'menu'});return}
+  /* menu */
+  const left=G.actsLeft==null?1:G.actsLeft;if(left<=0){nextTurn();return}
+  const go=(call,fn,plan)=>{BOT.plan=plan||null;botShow(`#panel .opt[onclick="${call}"]`,fn)};
+  const lvl=t.bot,reserve=lvl==='hard'?60:lvl==='normal'?30:0;
+  if(fx(t,'learn')>0&&cd(t,'learnCd')===0&&(lvl!=='easy'||chance(.5))){go('startLearn()',startLearn);return}
+  if(fx(t,'smear')>0&&cd(t,'smearCd')===0&&smearTargets(t).length&&(lvl!=='easy'||chance(.5))){go('startSmear()',startSmear);return}
+  if(hasSpec(t,'tech')&&cd(t,'domeCd')===0&&lvl!=='easy'&&lands(t).length>1){const d=botDome(t);if(d){go("startPick('dome')",()=>startPick('dome'),{id:d.id});return}}
+  if(fx(t,'nuke')>0&&cd(t,'nukeCd')===0&&tgtList(t,'nuke').length){
+    const want=lvl==='easy'?chance(.7):t.approval>=(lvl==='hard'?2.8:2.4);
+    if(want){const x=botNukeTarget(t);if(x){go('startAttack(true)',()=>startAttack(true),{id:x.id});return}}
+  }
+  if(fx(t,'buy')>0&&lvl!=='easy'){
+    const L=buyTargets(t).filter(x=>t.money-buyPrice(x)>=reserve);
+    if(L.length){const x=L.map(y=>({y,v:botValue(t,y,1).v/buyPrice(y)})).sort((p,q)=>q.v-p.v)[0].y;
+      const at=botBest(t,'attack',1);if(!at||at.p<.8||t.money>buyPrice(x)*2){go("startPick('buy')",()=>startPick('buy'),{id:x.id});return}}
+  }
+  if(hasSpec(t,'eco')&&lvl!=='easy'){const L=islandTargets(t).filter(x=>t.money-islandPrice(t,x.isl)>=reserve);if(L.length){const x=L.sort((p,q)=>islandPrice(t,p.isl)-islandPrice(t,q.isl))[0];go("startPick('island')",()=>startPick('island'),{id:x.id});return}}
+  if(clearTargets(t).length&&lvl==='hard'){const x=clearTargets(t).filter(y=>t.money-buyPrice(y)>=reserve*2)[0];if(x){go("startPick('clear')",()=>startPick('clear'),{id:x.id});return}}
+  const tg=targets(t,false);
+  if(tg.length){
+    let kind='attack',mult=1;
+    if(fx(t,'blitz')>0&&cd(t,'blitzCd')===0){kind='blitz';mult=3}
+    const b=botBest(t,kind,mult),b1=kind==='blitz'?botBest(t,'attack',1):null;
+    let use=b;if(b1&&b1.p>=.75&&lvl==='hard'&&b1.p>=b.p-.05){use=b1;kind='attack'}
+    if(use){
+      const thr=lvl==='easy'?0:lvl==='normal'?.38:(botLead(t)<0?.42:.52);
+      const shaky=lvl==='hard'&&t.approval<1.4&&use.p<.85;
+      if(use.p>=thr&&!shaky){go(kind==='blitz'?"startPick('blitz')":'startAttack(false)',()=>kind==='blitz'?startPick('blitz'):startAttack(false),{id:use.x.id});return}
+    }
+  }
+  if(fx(t,'scout')>0&&lvl!=='easy'&&tg.length&&left>1){const x=tg.sort((p,q)=>terrDef(p)-terrDef(q))[0];go("startPick('scout')",()=>startPick('scout'),{id:x.id});return}
+  go('skipTurn()',skipTurn);
+}
+function botSimple(t,kind){const L=tgtList(t,kind);return L.length?L[0]:null}
+function botDome(t){
+  const my=lands(t).filter(x=>!x.sunk);
+  const sc=my.map(x=>{const en=x.adj.filter(i=>{const y=G.map.terrs[i];return !y.sunk&&y.owner!=null&&!POOL(t).some(z=>z.id===y.owner)}).length;return{x,v:en*2+(x.id===t.capital?1.5:0)-terrDef(x)*.05}}).sort((a,b)=>b.v-a.v);
+  return sc.length&&sc[0].v>0?sc[0].x:null;
+}
+function botGoldDept(t){
+  let best='mil',bv=-1;MK.forEach(k=>{if(t.stats[k]>=capOf(k,t))return;const l=Object.keys(AB).filter(i=>AB[i].k===k&&!AB[i].leg&&!hasAb(t,i)).sort((x,y)=>AB[x].n-AB[y].n)[0],d=l?abReq(AB[l])-t.stats[k]:9,v=(d>0&&d<=3?5-d:0)+(k==='mil'?.5:0);if(v>bv){bv=v;best=k}});
+  return best;
+}
+
 /* ================= RENDER ================= */
 function render(){
   const t=cur();document.documentElement.style.setProperty('--tc',t.color);
-  winCheck();checkElim();checkSpec();renderHeader();renderSide();renderPanel();renderMap();renderWin();renderNotice();renderClassPick();save();
+  winCheck();checkElim();checkSpec();renderHeader();renderSide();renderPanel();renderMap();renderWin();renderNotice();renderClassPick();renderSpecPick();renderLastIsl();save();botMark();botSched();
+}
+
+function closeLastIsl(){G.lastIslSeen=true;closeModal();save();render()}
+function renderLastIsl(){
+  if(!G||G.lastIslSeen||G.phase!=='action'||G.notice||G.specPick||G.edit||(G.won&&!G.winSeen))return;
+  const m=$('#modal');if(m.classList.contains('on'))return;
+  const t=cur();if(!t||(G.classOn&&!t.cls))return;
+  const live=G.map.islands.filter((_,i)=>G.map.terrs.some(x=>x.isl===i&&!x.sunk));if(live.length!==1)return;
+  m.onclick=null;
+  m.innerHTML=`<div class="mcard bigcard" style="width:min(96vw,64rem);padding:1.4rem 1.8rem;max-height:97vh;overflow:auto"><div style="text-align:center"><div class="emo" style="font-size:3rem">🏝️</div><h2 style="margin:.2rem 0">One island left!</h2><p class="mute" style="margin:0">Nuclear weapons work differently on the final island.</p></div><div class="ifacts2">${ifact('lrad','1. Radiation spreads','Each nuke radiates its target and every country next to it. Nuke a radioactive country and it is destroyed, leaving a hole of water.')}${ifact('lsink','2. The coast sinks','When every country on the last island is radioactive, all of its coastal countries sink into the sea instead of the whole island.')}${ifact('lclear','3. Radiation is cleared','The inland countries survive and all radiation on the island is removed.')}${ifact('lhole','Nothing inland?','If every country is on the coast, nothing sinks (that would end the game) and the radiation is simply cleared.')}</div><button class="primary" style="background:#111827;margin-top:.6rem" onclick="closeLastIsl()">Got it</button></div>`;
+  m.classList.add('on');
 }
 function winCheck(){
   if(!G||G.phase==='place')return;
   const al=G.teams.filter(x=>!x.out&&!x.gone);
-  if(al.length===1&&G.teams.filter(x=>!x.gone).length>=2&&!al.some(a=>G.teams.some(o=>o!==a&&!o.gone&&!o.out&&o.group===a.group))){if(!G.won){G.won=true;G.winSeen=false}G.winner=al[0].id}
+  if(al.length===1&&!lands(al[0]).length&&G.teams.some(x=>!x.gone)){if(!G.won){G.won=true;G.winSeen=false}G.winner=null}
+  else if(al.length===1&&G.teams.filter(x=>!x.gone).length>=2&&!al.some(a=>G.teams.some(o=>o!==a&&!o.gone&&!o.out&&o.group===a.group))){if(!G.won){G.won=true;G.winSeen=false}G.winner=al[0].id}
   else if(al.length===0&&G.teams.some(x=>!x.gone)){if(!G.won){G.won=true;G.winSeen=false}G.winner=null}
   else if(al.length>1){
     G.won=false;
@@ -1690,23 +2006,24 @@ function checkElim(){
     const n={big:true,emoji:'💀',title:`${esc(t.name)} has been eliminated!`,text:'They have no countries left and are out of the game.'};
     if(G.notice)(G.noticeQ=G.noticeQ||[]).push(n);else G.notice=n}});
 }
-function pickClass(k){const t=cur();if(!t||!CLS[k])return;t.cls=k;closeModal();render()}
+let ANI2=0;
+function pickClass(k){clearInterval(ANI2);const t=cur();if(!t||!CLS[k])return;t.cls=k;closeModal();render()}
 function renderClassPick(){
-  if(!G||!G.classOn||G.notice||G.edit||(G.won&&!G.winSeen))return;
+  if(!G||!G.classOn||G.notice||G.specPick||G.edit||(G.won&&!G.winSeen))return;
   const t=cur();if(!t||t.out||t.cls)return;
   const m=$('#modal');m.onclick=null;
-  m.innerHTML=`<div class="mcard bigcard" style="text-align:center;width:min(96vw,88rem);padding:2rem 2.4rem;--c:${t.color}"><div class="who" style="justify-content:center">${svg(t.icon,3,t.color,.15)}<div class="nm" style="font-size:2rem">${esc(t.name)}</div></div><h2>Choose your class</h2><div class="ccards">${Object.keys(CLS).map(k=>`<button class="ccard cbtn" style="--c:${t.color}" onclick="pickClass('${k}')"><div class="ctitle"><span class="cl">${CLS[k].l}</span>${CLS[k].name.slice(1)}</div><p class="csh">${CLS[k].desc}</p><ul class="cdet">${CLS[k].pts.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}</div></div>`;
-  m.classList.add('on');
+  m.innerHTML=`<div class="mcard bigcard" style="text-align:center;width:min(96vw,80rem);padding:1rem 1.6rem;max-height:97vh;overflow:auto;--c:${t.color}"><div style="display:flex;align-items:center;justify-content:center;gap:.6rem;margin:0 0 .6rem">${svg(t.icon,2.2,t.color,.15)}<span style="font-size:1.7rem;font-weight:900">${esc(t.name)}: choose your class</span></div><div class="ifacts2 cpk">${Object.keys(CLS).map(k=>`<button class="ifact2" onclick="pickClass('${k}')"><div class="ipic">${CPICS[k]()}</div><div class="itxt"><b class="ctitle" style="font-size:1.4rem"><span class="cl">${CLS[k].l}</span>${CLS[k].name.slice(1)}</b><span>${CLSX[k]}</span></div></button>`).join('')}</div></div>`;
+  m.classList.add('on');clearInterval(ANI2);ANI2=setInterval(()=>{document.querySelectorAll('#modal .anum').forEach(e=>e.textContent='+'+(1+Math.floor(Math.random()*9)))},180);
 }
 function renderNotice(){
   const m=$('#modal');
-  if(G.notice){const bg=G.notice.big;m.innerHTML=`<div class="mcard ${bg?'bigcard':''}" style="text-align:center"><div class="emo" style="font-size:${bg?'5rem':'3rem'}">${G.notice.emoji||(bg?'⚔️🤝':'💔')}</div><h2>${G.notice.title}</h2><p>${G.notice.text}</p><button class="primary" style="background:#111827" onclick="G.notice=(G.noticeQ&&G.noticeQ.shift())||null;closeModal();if(G.notice)renderNotice();else renderClassPick();save()">OK</button></div>`;m.classList.add('on')}
+  if(G.notice){const bg=G.notice.big;m.innerHTML=`<div class="mcard ${bg?'bigcard':''}" style="text-align:center"><div class="emo" style="font-size:${bg?'5rem':'3rem'}">${G.notice.emoji||(bg?'⚔️🤝':'💔')}</div><h2>${G.notice.title}</h2><p>${G.notice.text}</p><button class="primary" style="background:#111827" onclick="G.notice=(G.noticeQ&&G.noticeQ.shift())||null;closeModal();if(G.notice)renderNotice();else{renderClassPick();renderSpecPick()}save()">OK</button></div>`;m.classList.add('on')}
 }
 function renderWin(){
   const el=$('#win'),al=G.teams.filter(x=>!x.out&&!x.gone);
   if(!(G.won&&!G.winSeen&&al.length<=1&&G.phase!=='place')){el.className='hide';el.innerHTML='';return}
   if(!el.classList.contains('hide'))return;
-  if(al.length===0){el.innerHTML=`<div class="wcard" style="--c:#4b5563"><div class="wcrown emo">🕊️</div><div class="wtag">NO WINNER</div><div class="wname" style="font-size:4.5rem">Nobody wins</div><div class="wsub">Every country is gone.</div><div class="wsub" style="font-style:italic;color:var(--mute)">“There are no winners in war.”</div><button class="primary" style="width:auto;margin:0;padding:1rem 2rem;background:#4b5563" onclick="winNew()">New game</button></div>`;el.className='';return}
+  if(al.length===0||(al.length===1&&!lands(al[0]).length)){el.innerHTML=`<div class="wcard" style="--c:#4b5563"><div class="wcrown emo">🕊️</div><div class="wtag">NO WINNER</div><div class="wname" style="font-size:4.5rem">Nobody wins</div><div class="wsub">Every country is gone.</div><div class="wsub" style="font-style:italic;color:var(--mute)">“There are no winners in war.”</div><button class="primary" style="width:auto;margin:0;padding:1rem 2rem;background:#4b5563" onclick="winNew()">New game</button></div>`;el.className='';return}
   const w=al[0],cols=G.teams.filter(x=>!x.gone).map(x=>x.color).concat(['#f59f00','#e5383b','#1c7ed6']);
   let conf='';for(let i=0;i<70;i++)conf+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${-Math.random()*5}s"></i>`;
   const lost=G.teams.filter(x=>x.out&&!x.gone).map(x=>esc(x.name)).join(', ');
@@ -1741,8 +2058,8 @@ function renderSide(){
     if(t.out)return `<div class="tm out"><div class="tt">${svg(t.icon,1.3*k,t.color,.15)}<div class="nm">${esc(t.name)}</div><span class="mute">Eliminated</span></div></div>`;
     const bn=bonusPts(t),p=pooledStats(t);
     const ap=`<div class="chip2">${svg('star',1.05*k,t.color,1)}<b>${fa(t.approval)}</b>${bn>0?`<span class="bn">+${bn}</span>`:''}</div>`,mo=`<div class="chip2"><b>${monS(t.money)}</b></div>`;
-    const tt=`<div class="tt" onclick="showTeam(${t.id})" title="See everything ${esc(t.name)} owns">${svg(t.icon,1.8*k,t.color,.15)}${clsBadge(t)}<div class="nm">${esc(t.name)}</div></div>`;
-    const sts=`<div class="sts">${MK.map(m=>hasSpec(t,m)?`<div class="st hasspec" title="${SN[m]}: ${SPEC[m].name}"><b>${p[m]}</b>${svg(SI[m],1.35*k,t.color)}<i class="sp1">✦</i><i class="sp2">✦</i><i class="sp3">✦</i></div>`:`<div class="st" title="${SN[m]}"><b>${p[m]}</b>${svg(SI[m],1.35*k,t.color)}</div>`).join('')}</div>`;
+    const tt=`<div class="tt" onclick="showTeam(${t.id})" title="See everything ${esc(t.name)} owns">${svg(t.icon,1.8*k,t.color,.15)}${clsBadge(t)}<div class="nm">${esc(t.name)}</div>${isBot(t)?'<span class="botb" title="Bot: '+BOTN[t.bot]+'">🤖</span>':''}</div>`;
+    const sts=`<div class="sts">${MK.map(m=>hasSpec(t,m)?`<div class="st hasspec" style="--sc:${t.color}" title="${SN[m]}: ${SPEC[m].name}"><b>${p[m]}</b>${svg(SI[m],1.35*k,t.color)}<i class="sp1">✦</i><i class="sp2">✦</i><i class="sp3">✦</i></div>`:`<div class="st" title="${SN[m]}"><b>${p[m]}</b>${svg(SI[m],1.35*k,t.color)}</div>`).join('')}</div>`;
     return `<div class="tm${isCur?' cur':''}" style="--c:${t.color}">${tt}${ap}${mo}${sts}</div>`;
   };
   const seen=new Set(),blocks=[];
@@ -1783,6 +2100,7 @@ function renderPanel(){
   else if(G.phase==='opp')h=panelOpp(t);
   else if(G.phase==='invest')h=panelInvest(t);
   else h=panelAction(t);
+  const bw=botWho();if(bw)h=`<div class="botbar"><span>🤖 <b>${esc(bw.name)}</b> is a ${BOTN[bw.bot]} bot</span><button onclick="botTakeOver()">Take over</button></div>`+h;
   $('#panel').innerHTML=h;$('#panel').scrollTop=0;
 }
 function panelPlace(t){
@@ -1851,7 +2169,7 @@ function panelInvest(t){
   h+=ana?`<div class="pts"><b>${MK.reduce((q,k)=>q+G.alloc[k],0)}</b><span class="mute">points, randomly placed (1.5× your usual ${pts})</span></div><div class="note" style="text-align:center">🌀 <b>Anarchy:</b> the points land wherever they land.</div><div>`:`<div class="pts"><b>${left}</b><span class="mute">${com?'points left to spend':`of ${pts} points left`}</span></div>${pac?`<div class="note" style="text-align:center">🕊️ <b>Pacifism:</b> you cannot put points into Military.</div>`:''}${com?`<div class="note" style="text-align:center">⚒️ <b>Communism:</b> press − to take points out of a department and spend them elsewhere. Upgrades that need those points switch off until you win the points back.</div>`:''}<div>`;
   h+=MK.map(k=>{
     const al=G.alloc[k],lv=t.stats[k],cp=capOf(k,t),mx=lv+al>=cp;
-    return `<div class="inv"><div>${svg(SI[k],1.8,t.color)}</div><div class="im"><b>${SN[k]}</b><small>${SD[k]}</small></div><div class="ctl"><button ${ana||al<=(com?-lv:0)?'disabled':''} onclick="adjAlloc('${k}',-1)">−</button><div class="lv">${lv+al}${al?`<em${al<0?' style="color:#e5383b"':''}>${al>0?'+':'−'}${Math.abs(al)}</em>`:''}</div><button ${ana||left<=0||mx?'disabled':''} onclick="adjAlloc('${k}',1)">+</button></div></div>`;
+    return `<div class="inv"><div>${svg(SI[k],1.8,t.color)}</div><div class="im"><b>${SN[k]}</b><small>${SD[k]}</small></div><div class="ctl"><button ${ana||al<=(com?-lv:0)?'disabled':''} onclick="adjAlloc('${k}',-1)">−</button><div class="lv">${lv+al}${al?`<em${al<0?' style="color:#e5383b"':''}>${al>0?'+':'−'}${Math.abs(al)}</em>`:''}</div><button ${ana||left<=0||mx?'disabled':''} onclick="adjAlloc('${k}',1)" onpointerdown="holdStart('${k}',event)" onpointerleave="holdEnd()" oncontextmenu="return false" title="Click +1 · Hold to invest everything here">+</button></div></div>`;
   }).join('')+`</div><button class="primary" ${left>0?'disabled':''} onclick="confirmInvest()">${left>0?`Spend ${left} more point${left>1?'s':''}`:'Confirm and go to Action'}</button>`;
   return h;
 }
@@ -1901,10 +2219,9 @@ function panelAction(t){
     }else{
       const nuke=kind==='nuke';
       h+=scene(nuke?'☢️':'⚔️',terr.name,sub);
-      h+=nuke?(terr.rad?`<div class="story">This country is already radioactive, so the strike will <b>DESTROY it</b>. It is removed from the map for good.</div>`:`<div class="story">The target <b>will be captured</b>. Nothing else is captured.</div>`)+`<div class="note" style="text-align:center">☢️ Radiation covers the target and every country next to it (even your own) and halves their defence. An island fully covered in radiation sinks. Your people will be horrified: it costs ${mon(nukeCost(t))} and 1.5 stars.</div>`:`<div class="vs"><div><div class="n">${b.A}</div><small>Your attack</small></div><div class="mute">vs</div><div><div class="n">${b.D}</div><small>Their defence</small></div></div>${kind==='blitz'?'<div class="extra"><span class="chip pos big">⚡ Triple attack</span></div>':''}${b.scouted?'<div class="extra"><span class="chip pos big">🔭 Scouted: defence halved</span></div>':''}${wheelSvg(b.p)}<div class="bar"><i style="width:${Math.round(b.p*100)}%"></i></div><div class="story">Chance to win: <b>${Math.round(b.p*100)}%</b></div>`;
+      h+=nuke?(terr.rad?`<div class="story">This country is already radioactive, so the strike will <b>DESTROY it</b>. It is removed from the map for good.</div>`:`<div class="story">The target <b>will be captured</b>. Nothing else is captured.</div>`)+`<div class="note" style="text-align:center">☢️ Radiation covers the target and every country next to it (even your own) and halves their defence. If every country on an island is radiated, it sinks. The very last island shrinks instead: its coastal countries are destroyed and the radiation is cleared. Your people will be horrified: it costs ${mon(nukeCost(t))} and 1.5 stars.</div>`:`<div class="vs"><div><div class="n">${b.A}</div><small>Your attack</small></div><div class="mute">vs</div><div><div class="n">${b.D}</div><small>Their defence</small></div></div>${kind==='blitz'?'<div class="extra"><span class="chip pos big">⚡ Triple attack</span></div>':''}${b.scouted?'<div class="extra"><span class="chip pos big">🔭 Scouted: defence halved</span></div>':''}${wheelSvg(b.p,(!nuke&&hasSpec(t,'mil')&&bkNeighbours(t,terr).length)?118:150)}${(!nuke&&hasSpec(t,'mil'))?bkWheels(t,terr):''}<div class="bar"><i style="width:${Math.round(b.p*100)}%"></i></div><div class="story">Chance to win: <b>${Math.round(b.p*100)}%</b></div>`;
       if(!nuke&&b.fas)h+=`<div class="note" style="text-align:center">🏴 <b>Fascism:</b> your attack is ×1.5 against an enemy next to your land.</div>`;
       if(!nuke&&hasSpec(t,'mil'))h+=`<div class="note" style="text-align:center">💥 <b>Blitzkrieg:</b> the yellow % on the map is your chance (always 50/50) to also capture that neighbouring country, win or lose here.</div>`;
-      else if(!nuke&&fx(t,'sweep')>0)h+=`<div class="note" style="text-align:center">🚩 <b>Conquering Army:</b> the yellow % on the map is your chance to also take that neighbouring country if you win.</div>`;
       h+=`<button class="primary" id="atkBtn" onclick="${nuke?'doAttack()':'spinAttack()'}">${nuke?'Launch':'Attack'} ${terr.name}</button><button class="ghost" onclick="setAct({mode:'menu'})">Cancel attack</button>`;
     }
   }else if(mode==='result'){
@@ -1984,6 +2301,35 @@ function recTargets(t,list){
 }
 /* ===== camera: smoothly zoom to the remaining islands ===== */
 let CAMDELAY=0,CAM={map:null,cur:[0,0,1000,950],from:null,to:null,t0:0,dur:1800,raf:0};
+const SMC={};
+function smoothContour(is,cells,key){
+  if(SMC[key])return SMC[key];
+  const K=2,PAD=24,bx=islBox(is),x0=bx[0]-PAD,y0=bx[1]-PAD,W2=Math.ceil((bx[2]-bx[0]+2*PAD)*K),H2=Math.ceil((bx[3]-bx[1]+2*PAD)*K);
+  const cv=document.createElement('canvas');cv.width=W2;cv.height=H2;const cx=cv.getContext('2d');
+  cx.setTransform(K,0,0,K,-x0*K,-y0*K);cx.clip(new Path2D(is.d));cx.fillStyle='#000';cells.forEach(c=>cx.fill(new Path2D(c.d)));
+  const id=cx.getImageData(0,0,W2,H2).data;let a=new Float32Array(W2*H2),b=new Float32Array(W2*H2);
+  for(let i=0;i<a.length;i++)a[i]=id[i*4+3]/255;
+  const R=6;
+  const box=(src,dst,w,h,horiz)=>{const n=horiz?w:h,m=horiz?h:w,st=horiz?1:w,ls=horiz?w:1;for(let l=0;l<m;l++){const o=l*ls;let sum=0;for(let i=-R;i<=R;i++){const j=Math.max(0,Math.min(n-1,i));sum+=src[o+j*st]}for(let i=0;i<n;i++){dst[o+i*st]=sum/(2*R+1);const add=Math.min(n-1,i+R+1),sub=Math.max(0,i-R);sum+=src[o+add*st]-src[o+sub*st]}}};
+  for(let k=0;k<3;k++){box(a,b,W2,H2,true);box(b,a,W2,H2,false)}
+  const trace=T=>{
+  const v=(x,y)=>a[y*W2+x],segs=[];
+  const interp=(x1,y1,x2,y2)=>{const q1=v(x1,y1),q2=v(x2,y2),t=(T-q1)/(q2-q1||1e-9);return[x1+(x2-x1)*t,y1+(y2-y1)*t,(y1===y2?'h':'v')+Math.min(x1,x2)+','+Math.min(y1,y2)]};
+  for(let y=0;y<H2-1;y++)for(let x=0;x<W2-1;x++){
+    const c=(v(x,y)>=T?8:0)|(v(x+1,y)>=T?4:0)|(v(x+1,y+1)>=T?2:0)|(v(x,y+1)>=T?1:0);if(c===0||c===15)continue;
+    const t=()=>interp(x,y,x+1,y),r=()=>interp(x+1,y,x+1,y+1),bt=()=>interp(x,y+1,x+1,y+1),l=()=>interp(x,y,x,y+1);
+    switch(c){case 1:case 14:segs.push([l(),bt()]);break;case 2:case 13:segs.push([bt(),r()]);break;case 3:case 12:segs.push([l(),r()]);break;case 4:case 11:segs.push([t(),r()]);break;
+      case 6:case 9:segs.push([t(),bt()]);break;case 7:case 8:segs.push([l(),t()]);break;
+      case 5:segs.push([l(),t()],[bt(),r()]);break;case 10:segs.push([t(),r()],[l(),bt()]);break}
+  }
+  const adj=new Map();segs.forEach((sg,i)=>sg.forEach(p=>{const l=adj.get(p[2])||[];l.push(i);adj.set(p[2],l)}));
+  const used=new Uint8Array(segs.length);let d='';
+  for(let i=0;i<segs.length;i++){if(used[i])continue;used[i]=1;const loop=[segs[i][0],segs[i][1]];let end=segs[i][1][2];
+    for(;;){const nx=(adj.get(end)||[]).find(j=>!used[j]);if(nx==null)break;used[nx]=1;const sg=segs[nx],nxt=sg[0][2]===end?sg[1]:sg[0];loop.push(nxt);end=nxt[2]}
+    if(loop.length<8)continue;
+    d+='M'+loop.filter((_,k)=>k%3===0).map(p=>(x0+p[0]/K+.5/K).toFixed(1)+','+(y0+p[1]/K+.5/K).toFixed(1)).join('L')+'Z'}
+  return d||is.d};
+  return SMC[key]={d:trace(.5),di:trace(.82)}}
 const OFFC={};
 function offPath(d,r){const k=d+'|'+r;if(OFFC[k])return OFFC[k];
   const pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('d',d);const L=pe.getTotalLength(),N=Math.max(40,Math.min(240,Math.ceil(L/5))),P=[];
@@ -1995,7 +2341,7 @@ function offPath(d,r){const k=d+'|'+r;if(OFFC[k])return OFFC[k];
 const islBox=is=>{if(is.box)return is.box;const n=is.d.match(/-?\d+\.?\d*/g).map(Number);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1])}return [x0,y0,x1,y1]};
 function camTarget(){
   const m=G.map,live=m.islands.filter((_,i)=>m.terrs.some(x=>x.isl===i&&!x.sunk));
-  if(!live.length||live.length===m.islands.length)return [0,0,m.w||W,m.h||H];
+  if(!live.length)return [0,0,m.w||W,m.h||H];
   let b=[1e9,1e9,-1e9,-1e9];
   live.forEach(is=>{const q=islBox(is);b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])]});
   const pad=45;b=[b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad];
@@ -2020,6 +2366,7 @@ function camUpdate(){
 }
 function renderMap(){
   const m=G.map,t=cur(),fl=G.flash||[];G.flash=null;
+  const PART={};
   let defs='',sdefs='',sea='',sea2='',land='',over='',badges='',icons='';
   const E=G.edit,act=G.phase==='action'?G.act:null,picking=act&&(act.mode==='pick'||act.mode==='confirm'),kind=act?kindOf(act):null;
   const clk=new Set();let col=t.color,sel=null,dim=false,showD=false;
@@ -2029,16 +2376,15 @@ function renderMap(){
   }else if(G.phase==='place'){m.terrs.filter(x=>x.owner==null&&!x.sunk).forEach(x=>clk.add(x.id));sel=G.sel}
   else if(picking){tgtList(t,kind).forEach(x=>clk.add(x.id));sel=act.mode==='confirm'?act.target:null;dim=true;showD=!['nuke','clear','dome','island'].includes(kind)}
   const mem=new Set(POOL(t).map(x=>x.id));
-  const sw=(picking&&act.mode==='confirm'&&!E&&(fx(t,'sweep')>0||hasSpec(t,'mil'))&&kindOf(act)!=='nuke'&&['attack','blitz'].includes(kindOf(act)))?sweepChances(t,m.terrs[act.target]):{};
+  const sw=(picking&&act.mode==='confirm'&&!E&&hasSpec(t,'mil')&&kindOf(act)!=='nuke'&&['attack','blitz'].includes(kindOf(act)))?sweepChances(t,m.terrs[act.target]):{};
   m.islands.forEach((is,i)=>{
     const live=m.terrs.filter(x=>x.isl===i&&!x.sunk);if(!live.length)return;
-    defs+=`<clipPath id="ci${i}"><path d="${is.d}"/></clipPath>`;
+    const part=!!is.box||m.terrs.some(x=>x.isl===i&&x.sunk),sc2=part?smoothContour(is,live,i+':'+live.map(x=>x.id).join('.')):null,sp=part?sc2.d:is.d;
+    defs+=`<clipPath id="ci${i}"><path d="${sp}" clip-rule="evenodd"/></clipPath>`+(part?`<clipPath id="cj${i}"><path d="${sc2.di}" clip-rule="evenodd"/></clipPath>`:'');PART[i]=part;
     const bx=islBox(is),fr=`filterUnits="userSpaceOnUse" x="${(bx[0]-40).toFixed(0)}" y="${(bx[1]-40).toFixed(0)}" width="${(bx[2]-bx[0]+80).toFixed(0)}" height="${(bx[3]-bx[1]+80).toFixed(0)}" color-interpolation-filters="sRGB"`;
     
-    const part=!!is.box||m.terrs.some(x=>x.isl===i&&x.sunk);
-    if(!part)sea+=`<path d="${is.d}" fill="#e9f6fd" stroke="#e9f6fd" stroke-width="28" stroke-linejoin="round"/><path d="${is.d}" fill="#d6eefb" stroke="#d6eefb" stroke-width="21" stroke-linejoin="round"/><path d="${is.d}" fill="#f3e3b3" stroke="#f3e3b3" stroke-width="14" stroke-linejoin="round"/><path d="${is.d}" fill="#f3e3b3" stroke="#dcc27c" stroke-width="3" stroke-linejoin="round"/>`;
-    else[[28,'#e9f6fd'],[21,'#d6eefb'],[14,'#f3e3b3'],[3,'#dcc27c']].forEach(([w,c],q)=>{sdefs+=`<clipPath id="mk${i}_${q}"><path d="${offPath(is.d,w/2)}"/></clipPath>`;sea+=`<g clip-path="url(#mk${i}_${q})" fill="${q===3?'#f3e3b3':c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round">${live.map(x=>`<path d="${x.d}"/>`).join('')}</g>`});
-    land+=`<g clip-path="url(#ci${i})">`+live.map(x=>`<path d="${x.d}" fill="${x.owner==null?'#cdd1d6':G.teams[x.owner].color}" stroke="#fff" stroke-width="3" class="terr${fl.includes(x.id)?' flash':''}" data-t="${x.id}" opacity="${dim&&!clk.has(x.id)&&!(x.owner!=null&&mem.has(x.owner))?.45:1}"/>`).join('')+`</g>`;
+    sea+=`<path d="${sp}" fill-rule="evenodd" fill="#e9f6fd" stroke="#e9f6fd" stroke-width="28" stroke-linejoin="round"/><path d="${sp}" fill-rule="evenodd" fill="#d6eefb" stroke="#d6eefb" stroke-width="21" stroke-linejoin="round"/><path d="${sp}" fill-rule="evenodd" fill="#f3e3b3" stroke="#f3e3b3" stroke-width="14" stroke-linejoin="round"/><path d="${sp}" fill-rule="evenodd" fill="#f3e3b3" stroke="#dcc27c" stroke-width="3" stroke-linejoin="round"/>`;
+    land+=`<g clip-path="url(#ci${i})">`+live.map(x=>`<path d="${x.d}" fill="${x.owner==null?'#cdd1d6':G.teams[x.owner].color}" ${part?'':'stroke="#fff" stroke-width="3"'} class="terr${fl.includes(x.id)?' flash':''}" data-t="${x.id}" opacity="${dim&&!clk.has(x.id)&&!(x.owner!=null&&mem.has(x.owner))?.45:1}"/>`).join('')+`</g>`+(part?`<g clip-path="url(#cj${i})" pointer-events="none">${live.map(x=>`<path d="${x.d}" fill="none" stroke="#fff" stroke-width="3"/>`).join('')}</g>`:'');
   });
   m.terrs.forEach(x=>{
     if(x.sunk||x.owner==null||sw[x.id]!=null)return;const tm=G.teams[x.owner],sc=1.15;
@@ -2046,7 +2392,8 @@ function renderMap(){
   });
   clk.forEach(id=>{
     const x=m.terrs[id],on=sel===id||(kind==='island'&&sel!=null&&x.isl===m.terrs[sel].isl);
-    over+=`<g clip-path="url(#ci${x.isl})"><path d="${x.d}" fill="${on?col:'rgba(0,0,0,.001)'}" fill-opacity="${on?.35:1}" stroke="${col}" stroke-width="6" stroke-dasharray="9 7" class="cand" data-t="${x.id}" onclick="clickTerr(${x.id})"/></g>`;
+    if(PART[x.isl])over+=`<g clip-path="url(#ci${x.isl})"><path d="${x.d}" fill="${on?col:'rgba(0,0,0,.001)'}" fill-opacity="${on?.35:1}" stroke="none" class="cand" style="animation:none" data-t="${x.id}" onclick="clickTerr(${x.id})"/></g><g clip-path="url(#cj${x.isl})" pointer-events="none"><path d="${x.d}" fill="none" stroke="${col}" stroke-width="6" stroke-dasharray="9 7" class="cand"/></g>`;
+    else over+=`<g clip-path="url(#ci${x.isl})"><path d="${x.d}" fill="${on?col:'rgba(0,0,0,.001)'}" fill-opacity="${on?.35:1}" stroke="${col}" stroke-width="6" stroke-dasharray="9 7" class="cand" data-t="${x.id}" onclick="clickTerr(${x.id})"/></g>`;
     if(showD&&sw[x.id]==null){const b=battle(t,x,false);badges+=shield(x.x,x.y,1,x.rad?'#bbf7d0':'#fff',x.rad?'#16a34a':col,b.D,b.D>99?12:b.D>9?16:19)}
   });
   if(showD){
@@ -2083,9 +2430,9 @@ function showGuide(){
     return `<div class="glv">Level ${req}<small>$${COST[n]}M</small></div>`+MK.map(k=>{
       const id=Object.keys(AB).find(i=>AB[i].k===k&&!AB[i].leg&&AB[i].n===n);if(!id)return '<div></div>';
       const a=AB[id],isAct=/Action step/.test(a.desc),odd=a.cost&&a.cost!==COST[n];
-      return `<div class="gcard" style="--d:${DEPT_COL[k]}"><span class="ge">${a.e}</span><div class="gn">${a.name}</div><div class="gd">${(id==='nuke'?'Oh no.':a.desc.replace(' (Action step.)','').replace(' (Chosen on the Action step.)','')).split(/(?<=[.!?])\s+/).filter(Boolean).map(x=>`<div>${x}</div>`).join('')}</div>${isAct||odd?`<div class="gm">${odd?`<span>$${a.cost}M</span>`:''}${isAct?'<span class="act">Action</span>':''}</div>`:''}</div>`}).join('');
+      return `<div class="gcard" style="--d:${DEPT_COL[k]}"><span class="ge">${a.e}</span><div class="gn">${a.name}</div><div class="gd">${`<div>${SHORT[id]||a.desc}</div>`}</div>${isAct||odd?`<div class="gm">${odd?`<span>$${a.cost}M</span>`:''}${isAct?'<span class="act">Action</span>':''}</div>`:''}</div>`}).join('');
   }).join('');
-  const spRow=specOn?`<div class="glv" style="background:linear-gradient(135deg,#6366f1,#a855f7)">Specialties<small>One per game. One per team.</small></div>`+MK.map(k=>`<div class="gcard gspec" style="--d:${DEPT_COL[k]}"><span class="ge">${SPEC[k].e}</span><div class="gn">${SPEC[k].name}</div><div class="gd">${SPEC[k].desc.replace(' (Action step.)','')}</div><div class="gm"><span class="act">Specialty</span></div></div>`).join(''):'';
+  const spRow=specOn?`<div class="glv">Level ${SL}<small>Specialty · One per team</small></div>`+MK.map(k=>{const own=G&&G.teams?G.teams.find(x=>!x.gone&&specs(x).includes(k)):null;return `<div class="gcard gspec${own?' locked':''}" style="--d:${DEPT_COL[k]}"><span class="ge">${SPEC[k].e}</span><div class="gn">${SPEC[k].name}</div><div class="gd">${SSHORT[k]}</div><div class="gm"><span class="act">${own?'Claimed by '+esc(own.name):'Specialty'}</span></div></div>`}).join(''):'';
   const g=$('#guide');
   g.innerHTML=`<div class="gbox"><div class="ghead" style="justify-content:flex-end;margin-bottom:.4rem"><button class="primary" style="width:auto;margin:0;padding:.7rem 1.4rem;font-size:1.1rem;background:#111827" onclick="closeGuide()">Close</button></div><div class="gtab${specOn?' sp':''}"><div></div>${heads}${rows}${spRow}</div></div>`;
   g.className='';
@@ -2113,18 +2460,22 @@ const PICS={
   nomoney:()=>mapPic(Array(7).fill(PC.r),cs=>ptxt([100,66],'$0',38,'#111827')+ptxt([100,104],'⭐ ▼',24,'#f59e0b')),
   strike:()=>mapPic([PC.r,PC.b,PC.r,PC.r,PC.r,PC.r,PC.r],cs=>trefoil(cs[1].c[0],cs[1].c[1],.75)+[0,2,6].map(i=>ptxt(cs[i].c,'?',26)).join('')),
   radiation:()=>mapPic([PC.r,PC.b,PC.g,PC.b,PC.r,PC.g,PC.b],cs=>[0,1,2,3,5,6].map(i=>hz(cs[i])).join('')+[0,1,2,3,5,6].map(i=>trefoil(cs[i].c[0],cs[i].c[1],.42)).join('')),
-  sink:()=>mapPic([PC.r,PC.b,PC.g,PC.b,PC.r,PC.g,PC.b],cs=>cs.map(hz).join('')+`<rect width="200" height="144" rx="10" fill="#1e7fd6" opacity=".55"/>`+ptxt([100,72],'🌊',46)),
+  sink:()=>mapPic([PC.r,PC.b,PC.g,PC.b,PC.r,PC.g,PC.b],cs=>`<rect width="200" height="144" rx="10" fill="#1e7fd6" opacity=".55"/>`+ptxt([100,72],'🌊',46)),
   cost:()=>mapPic(Array(7).fill(PC.b),cs=>trefoil(100,40,.7)+ptxt([100,88],'−$',30,'#111827')+ptxt([100,116],'−1.5 ⭐',24,'#111827')),
   win:()=>mapPic(Array(7).fill(PC.g),cs=>ptxt([100,72],'👑',48)),
   allies:()=>mapPic([PC.r,PC.r,PC.r,PC.r,PC.b,PC.b,PC.b],cs=>ptxt([100,72],'🤝',40)+ptxt([100,72],'✖',60,'#111827')),
   peace:()=>mapPic([PC.r,PC.r,PC.r,PC.n,PC.n,PC.n,PC.r],cs=>ptxt([100,72],'⚔️',40)+ptxt([100,72],'🚫',70)),
-  wipe:()=>mapPic(Array(7).fill(PC.n),cs=>ptxt([100,72],'🕊️',48))
+  wipe:()=>mapPic(Array(7).fill(PC.n),cs=>ptxt([100,72],'🕊️',48)),
+  lrad:()=>mapPic(Array(7).fill(PC.b),cs=>cs.map(c=>trefoil(c.c[0],c.c[1],.42)).join('')),
+  lsink:()=>mapPic(Array(7).fill(PC.b),cs=>{const h=[1,2,3,4,5,6].map(i=>`<path d="${cs[i].d}" fill="#bde3f5" stroke="#fff" stroke-width="2"/>`).join('');return `<g clip-path="url(#${CL})">${h}</g>`+[1,2,3,4,5,6].map(i=>ptxt(cs[i].c,'🌊',20)).join('')+trefoil(cs[0].c[0],cs[0].c[1],.5)}),
+  lclear:()=>mapPic([PC.b,PC.n,PC.n,PC.n,PC.n,PC.n,PC.n],cs=>[1,2,3,4,5,6].map(i=>`<g clip-path="url(#${CL})"><path d="${cs[i].d}" fill="#bde3f5" stroke="#fff" stroke-width="2"/></g>`).join('')+ptxt(cs[0].c,'✅',34)),
+  lhole:()=>mapPic([PC.b,PC.b,PC.b,PC.b,PC.b,PC.b,PC.b],cs=>`<g clip-path="url(#${CL})"><path d="${cs[0].d}" fill="#bde3f5" stroke="#fff" stroke-width="2"/></g>`+[1,2,3,4,5,6].map(i=>trefoil(cs[i].c[0],cs[i].c[1],.42)).join('')+ptxt(cs[0].c,'💥',30))
 };
 const ifact=(pic,title,text,big)=>`<div class="ifact2"><div class="ipic">${PICS[pic]()}</div><div class="itxt"><b>${title}</b>${big?`<div class="ibig">${big}</div>`:''}<span>${text}</span></div></div>`;
 const INFO=[
   {t:'How a turn works',h:()=>`<div class="isteps">${[['🧭','Make a decision','Keep your approval ⭐ and money 💰 as high as you can'],['🛒','Buy upgrades','Spend money on new abilities when they are offered'],['📊','Invest points','Put points in departments to unlock upgrades'],['⚔️','Take action','Attack, use your abilities, or buy land']].map((x,i)=>`${i?'<div class="iarrow">➜</div>':''}<div class="istep"><div class="inum">${i+1}</div><div class="iem">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`},
   {t:'Good to know',h:()=>`<div class="ifacts2">${ifact('money','Every country pays you','About $12M each turn. More countries = more money. Economy makes it even more.')}${ifact('island','Own a whole island','Own every country on an island for a bonus. Needs 2 or more countries.','×1.5 defence<br>+1 point every turn')}${ifact('revolt','Approval under 1 star','Your countries revolt and turn neutral: 1 the first turn, 2 the next, and so on. You also get no points.')}${ifact('nomoney','No money?','When you cannot pay for something, your approval drops a lot.')}</div>`},
-  {t:'Nuclear bombs',h:()=>`<div class="ifacts2">${ifact('strike','One strike, guaranteed','The country you pick is always captured, nothing else is. Every 2 turns. ')}${ifact('radiation','Radiation','The target and every country next to it get radiation: half defence. This includes your own countries. Nuke a country that is already radioactive and it is destroyed and removed from the map.')}${ifact('sink','Islands can sink','If every country on an island is radiated, the whole island sinks. If a destroyed country cuts an island in two, you get two smaller islands.')}${ifact('cost','It costs you','You lose money and 1.5 stars. Nukes give no loot.')}</div>`},
+  {t:'Nuclear bombs',h:()=>`<div class="ifacts2">${ifact('strike','One strike, guaranteed','The country you pick is always captured, nothing else is. Every 2 turns. ')}${ifact('radiation','Radiation','The target and every country next to it get radiation: half defence. This includes your own countries. Nuke a country that is already radioactive and it is destroyed and removed from the map.')}${ifact('sink','Islands can sink','If every country on an island is radiated, the whole island sinks. The last island left shrinks instead: its coastal countries are destroyed and the radiation is cleared (if every country is on the coast, nothing sinks and the radiation is just cleared).')}${ifact('cost','It costs you','You lose money and 1.5 stars. Nukes give no loot.')}</div>`},
   {t:'How to win',h:()=>`<div class="ifacts2">${ifact('win','Be the last team standing','Capture or buy every other team\'s countries.')}${ifact('allies','Allies cannot win together','If only allies are left, their alliance ends. One must beat the other.')}${ifact('peace','Early peace','No attacks on other teams and no alliances until round 10.')}${ifact('wipe','Everyone wiped out?','Then nobody wins.')}</div>`}
 ];
 let infoPg=0;
@@ -2134,10 +2485,26 @@ function showInfo(n){
   g.innerHTML=`<div class="gbox ibox"><div class="ghead"><h2>${pg.t}</h2><button class="primary" style="width:auto;margin:0;padding:.7rem 1.4rem;font-size:1.1rem;background:#111827" onclick="closeGuide()">Close</button></div>${pg.h()}<div class="inav"><button class="ghost" ${infoPg?'':'disabled'} onclick="showInfo(${infoPg-1})">← Back</button><div class="idots">${INFO.map((_,i)=>`<i class="${i===infoPg?'on':''}"></i>`).join('')}</div><button class="primary" style="width:auto;margin:0;background:#111827" onclick="${last?'closeGuide()':`showInfo(${infoPg+1})`}">${last?'Done':'Next →'}</button></div></div>`;
   g.className='';
 }
+let ANI=0;
+function dTile(k,x,y,sz,num){return `<g transform="translate(${x} ${y})"><rect x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" rx="7" fill="#fff" stroke="${DEPT_COL[k]}" stroke-width="2.5"/><g transform="translate(${-sz/4} ${num!=null?-sz*.42:-sz/4}) scale(${sz/48})" fill="none" stroke="${DEPT_COL[k]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${IC[SI[k]]}</g>${num!=null?`<text class="anum" y="${sz*.4}" text-anchor="middle" font-size="${sz*.3}" font-weight="900" fill="#111827" style="font-family:system-ui,sans-serif">${num}</text>`:''}</g>`}
+const dpic=body=>`<svg viewBox="0 0 200 144" class="mpic"><rect width="200" height="144" rx="10" fill="#e5f4fb"/>${body}</svg>`;
+const CPICS={
+  dem:()=>mapPic([PC.r,PC.r,PC.r,PC.r,PC.n,PC.n,PC.n],cs=>ptxt([100,72],'+1',44,'#16a34a')),
+  fas:()=>mapPic([PC.r,PC.r,PC.b,PC.n,PC.n,PC.n,PC.r],cs=>{const a=cs[1].c,b=cs[2].c,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,x1=a[0]+ux*8,y1=a[1]+uy*8,x2=b[0]-ux*4,y2=b[1]-uy*4;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#111827" stroke-width="5" stroke-linecap="round"/><path d="M${x2+ux*7},${y2+uy*7}L${x2-uy*7},${y2+ux*7}L${x2+uy*7},${y2-ux*7}Z" fill="#111827" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>`+ptxt(a,'1.5×',17)}),
+  ana:()=>dpic(MK.map((k,i)=>dTile(k,36+(i%3)*64,40+Math.floor(i/3)*64,48,'+'+(1+i%5))).join('')),
+  com:()=>{const O=MK.filter(k=>k!=='mil'),P=O.map((k,i)=>{const a=i/5*6.2832-1.5708;return[100+Math.cos(a)*76,72+Math.sin(a)*52]}),C=[100,72],sz=34;let ln='';
+    P.forEach(q=>{const dx=C[0]-q[0],dy=C[1]-q[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,x1=q[0]+ux*19,y1=q[1]+uy*19,x2=C[0]-ux*22,y2=C[1]-uy*22;
+      ln+=`<line x1="${x1}" y1="${y1}" x2="${x2-ux*3}" y2="${y2-uy*3}" stroke="#111827" stroke-width="3" stroke-linecap="round"/><path d="M${x2+ux*3},${y2+uy*3}L${x2-ux*6-uy*5},${y2-uy*6+ux*5}L${x2-ux*6+uy*5},${y2-uy*6-ux*5}Z" fill="#111827" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>`});
+    return dpic(ln+O.map((k,i)=>dTile(k,P[i][0],P[i][1],sz)).join('')+dTile('mil',C[0],C[1],40))},
+  theo:()=>mapPic(Array(7).fill(PC.n),cs=>ptxt([100,72],'✝',70,'#111827')),
+  pac:()=>mapPic(Array(7).fill(PC.r),cs=>`<g transform="translate(100 38)"><rect x="-30" y="-22" width="60" height="44" rx="10" fill="#fff" stroke="${DEPT_COL.mil}" stroke-width="3"/><g transform="translate(-24 -12) scale(1)" fill="none" stroke="${DEPT_COL.mil}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${IC.sword}</g><text x="12" y="9" text-anchor="middle" font-size="28" font-weight="900" fill="#111827" style="font-family:system-ui,sans-serif">0</text></g>`)
+};
+const CLSX={dem:'Own at least half an island for +1 investment point.',fas:'1.5× attack strength against adjacent countries.',ana:'1.5× investment points, distributed randomly.',com:'Redistribute your investment points as you wish.',theo:'One more turn after being eliminated.',pac:'You cannot attack, or be attacked, through the military.'};
 function showClasses(){
   const g=$('#guide');
-  g.innerHTML=`<div class="gbox"><div class="ghead" style="justify-content:space-between;margin-bottom:.8rem"><h2 style="margin:0">Classes</h2><button class="primary" style="width:auto;margin:0;padding:.7rem 1.4rem;font-size:1.1rem;background:#111827" onclick="closeGuide()">Close</button></div><div class="ccards">${Object.keys(CLS).map(k=>`<div class="ccard"><div class="ctitle"><span class="cl">${CLS[k].l}</span>${CLS[k].name.slice(1)}</div><p class="csh">${CLS[k].desc}</p><ul class="cdet">${CLS[k].pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
-  g.className='';
+  g.innerHTML=`<div class="gbox ibox"><div class="ghead"><h2>Classes</h2><button class="primary" style="width:auto;margin:0;padding:.7rem 1.4rem;font-size:1.1rem;background:#111827" onclick="closeGuide()">Close</button></div><div class="ifacts2">${Object.keys(CLS).map(k=>`<div class="ifact2"><div class="ipic">${CPICS[k]()}</div><div class="itxt"><b class="ctitle" style="font-size:1.4rem"><span class="cl">${CLS[k].l}</span>${CLS[k].name.slice(1)}</b><span>${CLSX[k]}</span></div></div>`).join('')}</div></div>`;
+  g.className='';clearInterval(ANI);ANI=setInterval(()=>{if($('#guide').className==='hide'){clearInterval(ANI);return}document.querySelectorAll('#guide .anum').forEach(e=>e.textContent='+'+(1+Math.floor(Math.random()*9)))},180);
 }
 function closeGuide(){$('#guide').className='hide'}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGuide()});
@@ -2198,7 +2565,7 @@ function showTeam(id){
 }
 function closeModal(){const m=$('#modal');m.classList.remove('on');m.innerHTML=''}
 const setup={clr:false,view:'home',showArch:false,cls:false,spec:false,n:4,open:-1,pace:1,size:'normal',saveName:'',list:[],teams:[]};
-function initSetup(){setup.teams=NAMES.map((nm,i)=>({name:nm,icon:LOGOS[(i*2)%16],color:COLORS[i]}))}
+function initSetup(){setup.teams=NAMES.map((nm,i)=>({name:nm,icon:LOGOS[(i*2)%16],color:COLORS[i],bot:''}))}
 function showSetup(){setup.view='home';$('#setup').classList.remove('hide');renderSetup()}
 function setView(v){setup.view=v;$('#setup').scrollTop=0;renderSetup()}
 function setN(n){setup.n=n;setup.open=-1;renderSetup()}
@@ -2213,6 +2580,7 @@ function specEnabled(){const su=$('#setup');return su&&!su.classList.contains('h
 function setSize(z){setup.size=z;renderSetup()}
 function toggleIcons(i){setup.open=setup.open===i?-1:i;renderSetup()}
 function setIcon(i,ic){setup.teams[i].icon=ic;setup.open=-1;renderSetup()}
+function setBot(i,v){setup.teams[i].bot=v;renderSetup()}
 function setName(i,v){setup.teams[i].name=v}
 function setColor(i,c){const T=setup.teams,o=T.findIndex((x,j)=>j!==i&&x.color===c);if(o>=0)T[o].color=T[i].color;T[i].color=c;renderSetup()}
 function renderSetup(){
@@ -2220,6 +2588,7 @@ function renderSetup(){
   const rows=setup.teams.slice(0,setup.n).map((s,i)=>`<div class="trow" style="--c:${s.color}"><span class="num">${i+1}</span>
     <button class="iconbtn" onclick="toggleIcons(${i})" title="Choose logo">${svg(s.icon,2,s.color,.15)}</button>
     <input type="text" value="${esc(s.name)}" maxlength="20" placeholder="Team ${i+1}" oninput="setName(${i},this.value)">
+    <select class="botsel" onchange="setBot(${i},this.value)" title="Who plays this team?"><option value="">👤 Human</option>${Object.keys(BOTN).map(k=>`<option value="${k}" ${s.bot===k?'selected':''}>🤖 Bot · ${BOTN[k]}</option>`).join('')}</select>
     <div class="sw">${COLORS.map(c=>`<button class="${c===s.color?'on':''}" style="background:${c}" title="${c===s.color?'Current colour':'Use this colour'}" onclick="setColor(${i},'${c}')"></button>`).join('')}</div>
     ${setup.open===i?`<div class="igrid">${LOGOS.map(ic=>`<button onclick="setIcon(${i},'${ic}')">${svg(ic,2,s.color,.15)}</button>`).join('')}</div>`:''}</div>`).join('');
   if(setup.view==='home')return renderHome(sv);
@@ -2227,7 +2596,7 @@ function renderSetup(){
   <p>Every team governs a country. Each turn: face a decision, invest in your departments, then take an action. Conquer the map or make friends. Win by having the highest approval and the biggest budget.</p>
   <h3>Name this save <small>So you can tell your games apart</small></h3><input type="text" class="savein" value="${esc(setup.saveName)}" placeholder="e.g. Year 9 Class A" maxlength="40" oninput="setup.saveName=this.value">
   <h3>How many teams?</h3><div class="ncount">${[2,3,4,5,6,7,8].map(n=>`<button class="${n===setup.n?'on':''}" onclick="setN(${n})">${n}</button>`).join('')}</div>
-  <h3>Map size <small>More or fewer islands</small></h3><div class="ncount">${[['Small','small'],['Medium','normal'],['Large','large']].map(([l,z])=>`<button class="${z===setup.size?'on':''}" onclick="setSize('${z}')">${l}</button>`).join('')}</div>
+  <h3>Map size <small>More or fewer islands</small></h3><div class="ncount">${[['Tiny','tiny'],['Small','small'],['Medium','normal'],['Large','large']].map(([l,z])=>`<button class="${z===setup.size?'on':''}" onclick="setSize('${z}')">${l}</button>`).join('')}</div>
   <h3>Unlock speed <small>How many points abilities and wise options need</small></h3><div class="ncount">${[['Fast',.5],['Normal',1],['Slow',1.5]].map(([l,p])=>`<button class="${p===setup.pace?'on':''}" onclick="setPace(${p})">${l}</button>`).join('')}</div>
   <h3>Specialties <small>Optional add-on: the first team to reach level ${Math.max(1,Math.round(40*setup.pace))} in a department AND buy all its upgrades unlocks a special power</small></h3><div class="ncount">${[['Off',false],['On',true]].map(([l,v])=>`<button class="${v===!!setup.spec?'on':''}" onclick="setSpec(${v})">${l}</button>`).join('')}</div>
   <h3>Classes <small>Optional add-on: each team picks a class with a small bonus. Its first letter shows next to the team icon</small></h3><div class="ncount">${[['Off',false],['On',true]].map(([l,v])=>`<button class="${v===!!setup.cls?'on':''}" onclick="setCls(${v})">${l}</button>`).join('')}${setup.cls?'<button class="ghost" style="width:auto;padding:.5rem 1rem;margin-left:.6rem" onclick="showClasses()">See all classes</button>':''}</div>
@@ -2253,7 +2622,7 @@ function startNew(){
   const n=setup.n,map=genMap((Date.now()%1e9)|0,setup.size);
   G={n,round:1,turn:0,phase:'place',pi:0,sel:null,gid:n,won:false,pace:setup.pace,flash:null,map,alloc:null,act:{mode:'menu'},ev:null,tinfo:{inc:0,tap:0},decLeft:0,decTotal:1,opps:null,hadOpp:false,edit:null,saveName:nm,specOn:!!setup.spec,classOn:!!setup.cls,clearOn:!!setup.clr,teams:[]};
   setup.teams.slice(0,n).forEach((s,i)=>{
-    G.teams.push({id:i,name:s.name.trim()||('Team '+(i+1)),icon:s.icon,color:s.color,money:50,approval:2.5,tax:20,stats:{mil:0,edu:0,tech:0,eco:0,str:0,pro:0},abs:[],group:i,out:false,gone:false,capital:null,recent:[],offered:{},sinceTax:0,nukeCd:0,scout:null});
+    G.teams.push({id:i,name:s.name.trim()||('Team '+(i+1)),icon:s.icon,color:s.color,money:50,approval:2.5,tax:20,stats:{mil:0,edu:0,tech:0,eco:0,str:0,pro:0},abs:[],group:i,out:false,gone:false,capital:null,recent:[],offered:{},sinceTax:0,nukeCd:0,scout:null,bot:BOTN[s.bot]?s.bot:null});
   });
   $('#setup').classList.add('hide');render();
 }
@@ -2302,6 +2671,7 @@ function edAb(i,id,on){
   if(on&&!has)t.abs.push(id);if(!on&&has)t.abs=t.abs.filter(x=>x!==id);
   setAppr(t,t.approval);save();render();
 }
+function edBot(i,v){const t=G.teams[i];t.bot=BOTN[v]?v:null;BOT.pend=null;BOT.hi=null;save()}
 function edCls(i,v){const t=G.teams[i];if(v)t.cls=v;else delete t.cls;save();render();renderEditor()}
 function edSpec(i,k,on){
   const t=G.teams[i],a=specs(t);
@@ -2367,6 +2737,7 @@ function renderEditor(){
     <label>Tax %<input type="number" value="${t.tax}" min="5" max="45" step="5" onchange="edSet(${t.id},'tax',this.value)"></label></div>
     <h4>Stats</h4><div class="fr">${MK.map(k=>`<label>${SN[k]}<input type="number" value="${t.stats[k]}" min="0" onchange="edSet(${t.id},'s_${k}',this.value)"></label>`).join('')}</div>
     <h4>Countries: ${lands(t).length}</h4><div class="fr"><button class="ghost" style="width:auto;padding:.6rem 1rem" onclick="edLand(${t.id})">Assign countries on the map</button>${POOL(t).length>1?`<button class="ghost" style="width:auto;padding:.6rem 1rem" onclick="edLeave(${t.id})">Remove from alliance</button>`:''}</div>
+    <h4>Player</h4><div class="fr"><select onchange="edBot(${t.id},this.value)"><option value="">👤 Human</option>${Object.keys(BOTN).map(k=>`<option value="${k}" ${t.bot===k?'selected':''}>🤖 Bot · ${BOTN[k]}</option>`).join('')}</select></div>
     <h4>Class</h4><div class="fr" style="flex-wrap:wrap"><select onchange="edCls(${t.id},this.value)"><option value="">None</option>${Object.keys(CLS).map(k=>`<option value="${k}" ${t.cls===k?'selected':''}>${CLS[k].e} ${CLS[k].name}</option>`).join('')}</select>${G.classOn?'':'<span class="mute">Classes are switched off in the Menu, so this has no effect yet.</span>'}</div>
     <h4>Specialty (one per game, one per team)</h4><div class="abg">${MK.map(k=>{const own=G.teams.find(x=>!x.gone&&specs(x).includes(k)),mine=own===t,blocked=own&&!mine;return `<label class="abl"><input type="checkbox" ${mine?'checked':''} ${blocked?'disabled':''} onchange="edSpec(${t.id},'${k}',this.checked)"><span class="emo">${SPEC[k].e}</span>${SPEC[k].name}<small>${blocked?esc(own.name):SN[k]}</small></label>`}).join('')}</div>${G.specOn?'':'<p class="mute" style="margin:.3rem 0 0">Specialties are switched off in the Menu, so these have no effect yet.</p>'}
     <h4>Abilities (tick to give, untick to remove)</h4>
