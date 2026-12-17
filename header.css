@@ -214,6 +214,17 @@ body:has(.navbar:hover) .container {
     font-family: "Silkscreen";
 }
 
+.zenith {
+  font-family: "Silkscreen";
+  font-weight: 900;
+  letter-spacing: -3px;
+  font-style: italic;
+}
+
+.dropdown_content > .zenith:hover {
+  color: #8b35ff !important;
+}
+
 
 
 
