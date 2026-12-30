@@ -60,13 +60,6 @@ function writeText(box, message) {
 
 // ---- Where text goes (scene coordinates) ----
 const onTop = () => {
-    // Phones: halfway between the bottom of the planet and the menu
-    if (innerWidth < innerHeight) {
-        const menuTop = document.getElementById('lowerHUD').getBoundingClientRect().top - app.view.getBoundingClientRect().top;
-        const menuY = planetScene.toLocal(new PIXI.Point(0, menuTop)).y;
-        const planetBottom = 500 + tutorial.planet.radius;
-        return { x: 500, y: Math.max((planetBottom + menuY) / 2, planetBottom + 120) };
-    }
     const screenTop = planetScene.toLocal(new PIXI.Point(app.screen.width / 2, 0)).y;
     return { x: 500, y: (screenTop + 500 - tutorial.planet.radius) / 2 };
 };

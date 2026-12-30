@@ -14,12 +14,14 @@
     playButton.replaceWith(backButton);
     backButton.addEventListener('click', () => fadeOut(changelog, () => changelog.style.display = 'none'));
     changelog.style.zIndex = 10001;
+    // dim the screen behind it, like the other popups
+    Object.assign(changelog.style, { position: 'fixed', inset: '0', background: 'rgba(0,0,0,0.7)' });
     // Your CSS scales this box by 1.5 in portrait, so 61vw shows as about 92vw
     const notesBox = changelog.querySelector('.changelog');
     function sizeNotes() {
         const tall = innerWidth < innerHeight;
         notesBox.style.width = tall ? '61vw' : '80vw';
-        notesBox.style.minHeight = tall ? '55vh' : '75vh';
+        notesBox.style.border = `${tall ? 4 / 1.5 : 4}px solid #383838`;
     }
 
     // no sliding parts: the whole box only fades
