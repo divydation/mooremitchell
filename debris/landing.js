@@ -99,8 +99,8 @@
         Object.assign(button.style, {
             height,
             borderRadius: tall ? '4vw' : '12px', // vw so phones get the same rounding
-            width: button.dataset.square ? height : tall ? '75vw' : 'auto',
-            padding: button.dataset.square ? '0' : '0 22px',
+            width: tall ? '75vw' : 'auto',
+            padding: '0 22px',
             fontSize: tall ? (main ? '5.5vw' : '4.2vw') : (main ? 'clamp(14px, min(4.5vh, 5vw), 28px)' : 'clamp(12px, 2.6vh, 18px)')
         });
     }
@@ -172,12 +172,15 @@
         addChoice('Close', close, false);
     }
 
-    // Same text as the in-game credits menu
     function showCredits() {
         const { panel, addChoice, close } = popup('CREDITS');
-        document.querySelectorAll('#creditsMenu p.uiText').forEach(p => {
+        [
+            'Created by Mitchell Moore © 2026',
+            'Special thanks to Year 7, 8, 9, and 10 Students.',
+            'Submit feedback, bugs, or music by email.'
+        ].forEach(text => {
             const line = document.createElement('div');
-            line.textContent = p.textContent;
+            line.textContent = text;
             panel.appendChild(line);
         });
         addChoice('Copy email', () => navigator.clipboard.writeText('mitchellmooore@gmail.com'));
@@ -270,14 +273,17 @@
         if (zoom) {
             const t = Math.min(Math.max((now - zoom.start) / 2000, 0), 1); // 2 seconds
             const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+            const from = bigPlanet();
             const to = gamePlanet();
-            const mix = key => zoom.from[key] + (to[key] - zoom.from[key]) * eased;
+            const amount = zoom.reverse ? 1 - eased : eased; // 0 = title, 1 = game
+            const mix = key => from[key] + (to[key] - from[key]) * amount;
             placePlanet({ x: mix('x'), y: mix('y'), r: mix('r') });
 
             // Swing the shadow round (the short way) to match the game's
             const gap = (currentPlanet.currentOrbitRotation || 0) - angle;
-            angle += Math.atan2(Math.sin(gap), Math.cos(gap)) * eased;
-            if (t === 1 && !zoom.done) finish();
+            angle += Math.atan2(Math.sin(gap), Math.cos(gap)) * amount;
+            if (t === 1 && zoom.reverse) showTitle();
+            else if (t === 1 && !zoom.done) finish();
         }
 
         shadow.style.transform = `rotate(${angle}rad)`;
@@ -286,7 +292,7 @@
 
     function zoomIn(tutorialStep) {
         if (currentPlanet.name === 'sun') shadow.style.display = 'none';
-        zoom = { start: performance.now(), from: bigPlanet(), tutorialStep };
+        zoom = { start: performance.now(), tutorialStep };
     }
 
     // Cross-fade to the real game, then bring in the menu
@@ -302,6 +308,54 @@
         }, 400);
     }
 
+    // The zoom out has finished, so bring the title and buttons back
+    function showTitle() {
+        zoom = null;
+        content.style.opacity = 1;
+        title.style.opacity = 1;
+        content.style.pointerEvents = '';
+        window.addEventListener('resize', resize);
+    }
+
+    // Called by the EXIT GAME button
+    window.exitGame = function () {
+        if (screen.isConnected) return; // already on the title screen
+
+        mainRow.replaceChildren();
+        addButton(mainRow, 'Continue', () => play(savedTutorialStep()));
+        planet.style.background = currentPlanet.color;
+        shadow.style.display = currentPlanet.name === 'sun' ? 'none' : '';
+        content.style.opacity = 0;
+        title.style.opacity = 0;
+
+        screen.style.opacity = 0;
+        document.body.appendChild(screen);
+        resize();
+        screen.offsetHeight; // makes the fade in start from invisible
+        screen.style.opacity = 1;
+
+        zoom = { start: performance.now() + 400, reverse: true }; // shrink back after the fade
+        requestAnimationFrame(frame);
+
+        // Tidy up only once the title screen covers the game, so nothing is seen changing
+        setTimeout(() => {
+            menu.style.transition = 'none';
+            menu.style.opacity = 0;
+            menu.style.pointerEvents = 'none';
+
+            // Stop a running tutorial, but remember where it was up to
+            const step = savedTutorialStep();
+            exitTutorial();
+            if (step !== null) {
+                localStorage.setItem(TUTORIAL_KEY, 'yes');
+                localStorage.setItem(STEP_KEY, step);
+            }
+            goHome(); // back to the main menu for next time
+            resetCameraFocus();
+            saveGame();
+        }, 450);
+    };
+
     if (hasSave) {
         addButton(mainRow, 'Continue', () => play(savedTutorialStep())); // resumes a part-finished tutorial
     } else {
@@ -311,12 +365,7 @@
     addButton(otherRow, 'Patch notes', showPatchNotes);
     addButton(otherRow, 'Configure saves', showSaves);
 
-    // Square credits button with the same @ icon as the game menu
-    const credits = addButton(otherRow, '', showCredits);
-    credits.dataset.square = 'yes';
-    const icon = document.querySelector('#creditsButton svg').cloneNode(true);
-    icon.style.cssText = 'width:40%; height:40%; fill:none; stroke:#fff; stroke-width:2';
-    credits.appendChild(icon);
+    addButton(otherRow, 'Credits', showCredits);
 
     screen.append(shadow, planet, title, content);
     document.body.appendChild(screen);
