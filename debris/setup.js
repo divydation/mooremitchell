@@ -2170,6 +2170,7 @@ document.getElementById("deviceMenu").style.display = "none";
 document.getElementById("deviceMenuTwo").style.display = "none";
 document.getElementById("upgradeMenu").style.display = "none";
 document.getElementById("planetSelectMenu").style.display = "none";
+document.getElementById("configMenu").style.display = "none";
 document.getElementById("settingsMenu").style.display = "none";
 document.getElementById("statsMenu").style.display = "none";
 document.getElementById("gadgetMenu").style.display = "none";
