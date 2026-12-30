@@ -5,15 +5,39 @@
     if (IS_NEW_SAVE) localStorage.setItem(NOT_STARTED, 'yes');
     const hasSave = localStorage.getItem(NOT_STARTED) !== 'yes';
 
-    // Changelog: only opened from this screen now, with BACK instead of PLAY
+    // Patch notes is your changelog box, with BACK instead of PLAY
     returnStylesToNormal();
     const changelog = document.getElementById('changelog');
     const playButton = document.getElementById('playButton');
     const backButton = playButton.cloneNode(); // a copy without the old click code
     backButton.textContent = 'back';
     playButton.replaceWith(backButton);
-    backButton.addEventListener('click', () => changelog.style.display = 'none');
+    backButton.addEventListener('click', () => fadeOut(changelog, () => changelog.style.display = 'none'));
     changelog.style.zIndex = 10001;
+    // Your CSS scales this box by 1.5 in portrait, so 61vw shows as about 92vw
+    const notesBox = changelog.querySelector('.changelog');
+    function sizeNotes() {
+        const tall = innerWidth < innerHeight;
+        notesBox.style.width = tall ? '61vw' : '80vw';
+        notesBox.style.minHeight = tall ? '55vh' : '75vh';
+    }
+
+    // no sliding parts: the whole box only fades
+    [changelog, ...changelog.querySelectorAll('*')].forEach(noMotion);
+
+    // Your CSS has !important transitions, so these must be !important too
+    function noMotion(element) {
+        element.style.setProperty('transition', 'none', 'important');
+        element.style.setProperty('animation', 'none', 'important');
+    }
+    function fadeIn(element) { element.animate([{ opacity: 0 }, { opacity: 1 }], 200); }
+    function fadeOut(element, done) { element.animate([{ opacity: 1 }, { opacity: 0 }], 200).onfinish = done; }
+
+    function showPatchNotes() {
+        changelog.style.display = 'flex';
+        sizeNotes();
+        fadeIn(changelog);
+    }
 
     const menu = document.getElementById('lowerHUD');
     menu.style.opacity = 0;
@@ -34,60 +58,143 @@
     title.style.fontFamily = gameFont.fontFamily;
     title.style.fontWeight = gameFont.fontWeight;
 
-    // Buttons sit in a row (wrapping only if the screen is too narrow)
+    // Like the game's shadow: a long dark strip starting at the planet's centre
+    const shadow = document.createElement('div');
+    shadow.style.cssText = 'position:absolute; background:rgba(0,0,0,0.8); transform-origin:0 50%; pointer-events:none';
+    if (hasSave && currentPlanet.name === 'sun') shadow.style.display = 'none';
+
+    const column = 'display:flex; justify-content:center; align-items:center; gap:14px';
     const content = document.createElement('div');
-    content.style.cssText = 'position:absolute; left:50%; transform:translateX(-50%); width:max-content; max-width:96vw; padding-bottom:10vh; display:flex; flex-wrap:wrap; justify-content:center; gap:14px; transition:opacity .4s';
-
-    const stars = document.createElement('div');
-    stars.style.cssText = 'position:absolute; inset:0; pointer-events:none; transition:opacity .8s';
-
-    // Scatter small stars, leaving space around the title, buttons and planet
-    function placeStars(big) {
-        const gap = 35;
-        const boxes = [title, content].map(el => el.getBoundingClientRect());
-        const clear = (x, y) => Math.hypot(x - big.x, y - big.y) > big.r + gap
-            && boxes.every(b => x < b.left - gap || x > b.right + gap || y < b.top - gap || y > b.bottom + gap);
-
-        stars.replaceChildren();
-        const count = Math.round(innerWidth * innerHeight / 5000);
-        for (let i = 0; i < count; i++) {
-            const x = Math.random() * innerWidth, y = Math.random() * innerHeight;
-            if (!clear(x, y)) continue;
-            const star = document.createElement('div');
-            star.style.cssText = `position:absolute; width:2px; height:2px; background:#fff; left:${x}px; top:${y}px; opacity:${0.3 + Math.random() * 0.7}`;
-            stars.appendChild(star);
-        }
-    }
-
-    function addButton(label, onClick) {
-        const button = document.createElement('button');
-        button.className = 'redButton';
-        button.textContent = label;
-        // These override the square, oversized styling .redButton has in the game menu
-        button.style.cssText = `flex:none; width:auto; height:min(100px, 11vh); min-width:0;
-            min-height:0; max-width:none; max-height:none; aspect-ratio:auto; margin:0; padding:0 22px;
-            font-size:clamp(14px, min(4.5vh, 5vw), 28px); line-height:1; white-space:nowrap; border-radius:12px`;
-        button.addEventListener('click', onClick);
-        content.appendChild(button);
-    }
+    content.style.cssText = `${column}; flex-direction:column; position:absolute; left:50%; transform:translateX(-50%); width:max-content; max-width:96vw; transition:opacity .4s`;
+    const mainRow = document.createElement('div');
+    const otherRow = document.createElement('div');
+    content.append(mainRow, otherRow);
 
     // Phones and other tall screens get their own layout
     const isTall = () => innerWidth < innerHeight;
 
+    function makeButton(label, onClick) {
+        const button = document.createElement('button');
+        button.className = 'redButton';
+        button.textContent = label;
+        // These override the square, oversized styling .redButton has in the game menu
+        button.style.cssText = `flex:none; min-width:0; min-height:0; max-width:none; max-height:none;
+            aspect-ratio:auto; margin:0; line-height:1; white-space:nowrap; border-radius:12px`;
+        noMotion(button);
+        button.addEventListener('click', onClick);
+        return button;
+    }
+
+    function addButton(row, label, onClick) {
+        const button = row.appendChild(makeButton(label, onClick));
+        if (row === otherRow) button.style.background = '#262626'; // darker: not a main button
+        return button;
+    }
+
+    function sizeButton(button, main) {
+        const tall = isTall();
+        const height = tall ? (main ? 'min(17vw, 9vh)' : 'min(13vw, 7vh)') : (main ? 'min(100px, 11vh)' : 'min(70px, 8vh)');
+        Object.assign(button.style, {
+            height,
+            borderRadius: tall ? '4vw' : '12px', // vw so phones get the same rounding
+            width: button.dataset.square ? height : tall ? '75vw' : 'auto',
+            padding: button.dataset.square ? '0' : '0 22px',
+            fontSize: tall ? (main ? '5.5vw' : '4.2vw') : (main ? 'clamp(14px, min(4.5vh, 5vw), 28px)' : 'clamp(12px, 2.6vh, 18px)')
+        });
+    }
+
+    // A popup in the game's style. Returns the panel to fill.
+    function popup(heading) {
+        const back = document.createElement('div');
+        back.style.cssText = 'position:fixed; inset:0; z-index:10002; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center';
+        const panel = document.createElement('div');
+        panel.style.cssText = 'background:rgb(20,20,20); border:4px solid #383838; border-radius:24px; box-sizing:border-box; max-height:90%; overflow:auto; display:flex; flex-direction:column; align-items:stretch; gap:12px; color:#fff; text-align:center';
+        panel.style.fontFamily = gameFont.fontFamily;
+        const tall = isTall();
+        Object.assign(panel.style, {
+            width: tall ? '92vw' : 'min(90vw, 560px)',
+            padding: tall ? '6vw' : '28px',
+            borderRadius: tall ? '6vw' : '24px',
+            fontSize: tall ? '4.5vw' : '20px',
+            gap: tall ? '3vw' : '14px',
+            lineHeight: '1.5',
+            touchAction: 'pan-y' // your CSS turns touch scrolling off
+        });
+        panel.innerHTML = `<div style="font-size:1.5em">${heading}</div>`;
+        back.appendChild(panel);
+        back.addEventListener('click', event => { if (event.target === back) fadeOut(back, () => back.remove()); });
+        document.body.appendChild(back);
+        fadeIn(back);
+
+        const addChoice = (label, onClick, main = true) => {
+            const button = panel.appendChild(makeButton(label, onClick));
+            sizeButton(button, false);
+            button.style.width = '100%';
+            if (!main) button.style.background = '#262626';
+            return button;
+        };
+        return { panel, addChoice, close: () => fadeOut(back, () => back.remove()) };
+    }
+
+    const arrow = path => `<svg viewBox="0 0 24 24" style="display:inline-block; flex:none; width:1.3em; height:1.3em; margin:0; fill:none; stroke:#fff; stroke-width:2.5"><path d="${path}"/></svg>`;
+    const downloadIcon = arrow('M12 3v12m-5-5 5 5 5-5M4 20h16');
+    const uploadIcon = arrow('M12 15V3m-5 5 5-5 5 5M4 20h16');
+    const withIcon = (icon, label) => `<div style="display:flex; justify-content:center; align-items:center; gap:0.6em">${icon}<span>${label}</span></div>`;
+
+    // A copy of the game's resource bar, so your CSS styles it exactly as in the game
+    function resourceBar(save) {
+        const bar = document.querySelector('.resources').cloneNode(true);
+        const amounts = [save.energy, save.material, save.crystal];
+        [...bar.children].forEach((box, i) => box.querySelector('p').textContent = formatNumber(Math.floor(amounts[i] || 0)));
+        [bar, ...bar.querySelectorAll('*')].forEach(el => { el.removeAttribute('id'); noMotion(el); });
+        Object.assign(bar.style, { width: '100%', height: 'auto' });
+        // In landscape the game shrinks its HUD to 0.35, so do the same here
+        bar.style.zoom = innerWidth < innerHeight ? 0.9 : 0.35;
+        return bar;
+    }
+
+    function showSaves() {
+        const { addChoice, close } = popup('SAVES');
+
+        const download = addChoice('', downloadSave);
+        download.innerHTML = withIcon(downloadIcon, 'Download save');
+        Object.assign(download.style, { height: 'auto', padding: '1em', display: 'flex', flexDirection: 'column', gap: '1em' });
+        try {
+            download.appendChild(resourceBar(JSON.parse(readSave())));
+        } catch (error) {
+            // no save yet, so there is nothing to show
+        }
+
+        addChoice('', loadSaveFile).innerHTML = withIcon(uploadIcon, 'Load save');
+        if (readSave('_preUpdate')) addChoice('', downloadOldSave).innerHTML = withIcon(downloadIcon, 'Pre-update save');
+        addChoice('Close', close, false);
+    }
+
+    // Same text as the in-game credits menu
+    function showCredits() {
+        const { panel, addChoice, close } = popup('CREDITS');
+        document.querySelectorAll('#creditsMenu p.uiText').forEach(p => {
+            const line = document.createElement('div');
+            line.textContent = p.textContent;
+            panel.appendChild(line);
+        });
+        addChoice('Copy email', () => navigator.clipboard.writeText('mitchellmooore@gmail.com'));
+        addChoice('Close', close, false);
+    }
+
+    // Buttons sit halfway between the title and the planet
     function layout() {
         const tall = isTall();
-        title.style.top = tall ? '12%' : '14vh';
-        title.style.fontSize = tall ? 'min(21vw, 14vh)' : '20vh';
-        content.style.flexDirection = tall ? 'column' : 'row';
-        content.style.width = tall ? '75vw' : 'max-content';
-        content.style.paddingBottom = tall ? '6vh' : '10vh';
-        content.style.gap = tall ? '4vw' : '14px';
-        // On phones, size from the screen width (px values can come out tiny there)
-        [...content.children].forEach(button => Object.assign(button.style, {
-            height: tall ? '17vw' : 'min(100px, 11vh)',
-            fontSize: tall ? '5.5vw' : 'clamp(14px, min(4.5vh, 5vw), 28px)',
-            borderRadius: tall ? '3vw' : '12px'
-        }));
+        title.style.top = tall ? '10%' : '12vh';
+        title.style.fontSize = tall ? 'min(18vw, 12vh)' : '16vh';
+        [mainRow, otherRow].forEach(row => row.style.cssText = `${column}; flex-direction:${tall ? 'column' : 'row'}; flex-wrap:nowrap`);
+        [...mainRow.children].forEach(button => sizeButton(button, true));
+        [...otherRow.children].forEach(button => sizeButton(button, false));
+
+        const big = bigPlanet();
+        const titleBottom = title.getBoundingClientRect().bottom;
+        content.style.top = `${titleBottom}px`;
+        content.style.height = `${big.y - big.r - titleBottom}px`;
     }
 
     // Where the big planet sits: nearly as wide as the screen, with only its top showing
@@ -106,13 +213,13 @@
         Object.assign(planet.style, {
             left: `${x - r}px`, top: `${y - r}px`, width: `${2 * r}px`, height: `${2 * r}px`
         });
+        Object.assign(shadow.style, {
+            left: `${x}px`, top: `${y - r}px`, height: `${2 * r}px`, width: `${3 * (innerWidth + innerHeight)}px`
+        });
     }
     function resize() {
         layout();
-        const big = bigPlanet();
-        placePlanet(big);
-        content.style.bottom = `${innerHeight - (big.y - big.r)}px`; // buttons sit above it
-        placeStars(big);
+        placePlanet(bigPlanet());
     }
 
     // Where the game's own planet is on screen
@@ -145,52 +252,74 @@
         window.removeEventListener('resize', resize);
         content.style.opacity = 0;
         title.style.opacity = 0;
-        stars.style.opacity = 0;
         content.style.pointerEvents = 'none';
 
         if (intro) showDefinition(() => zoomIn(tutorialStep));
         else zoomIn(tutorialStep);
     }
 
-    function zoomIn(tutorialStep) {
-        const from = bigPlanet();
-        const start = performance.now();
+    let zoom = null; // set while the planet is shrinking into the game
 
-        requestAnimationFrame(function zoom(now) {
-            const t = Math.min(Math.max((now - start) / 2000, 0), 1); // 2 seconds
+    // Turns the shadow, and runs the zoom once a button has been pressed
+    function frame(now) {
+        if (!screen.isConnected) return;
+        let angle = Math.PI + now / 30000 * Math.PI * 2; // starts on the left // one turn every 30 seconds
+
+        if (zoom) {
+            const t = Math.min(Math.max((now - zoom.start) / 2000, 0), 1); // 2 seconds
             const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
             const to = gamePlanet();
-            const mix = key => from[key] + (to[key] - from[key]) * eased;
+            const mix = key => zoom.from[key] + (to[key] - zoom.from[key]) * eased;
             placePlanet({ x: mix('x'), y: mix('y'), r: mix('r') });
-            if (t < 1) return requestAnimationFrame(zoom);
 
-            // Cross-fade to the real game, then bring in the menu
-            screen.style.opacity = 0;
-            menu.style.transition = 'opacity 1s';
-            menu.style.opacity = 1;
-            menu.style.pointerEvents = '';
-            setTimeout(() => {
-                screen.remove();
-                if (tutorialStep !== null) startTutorial(tutorialStep);
-            }, 400);
-        });
+            // Swing the shadow round (the short way) to match the game's
+            const gap = (currentPlanet.currentOrbitRotation || 0) - angle;
+            angle += Math.atan2(Math.sin(gap), Math.cos(gap)) * eased;
+            if (t === 1 && !zoom.done) finish();
+        }
+
+        shadow.style.transform = `rotate(${angle}rad)`;
+        requestAnimationFrame(frame);
+    }
+
+    function zoomIn(tutorialStep) {
+        if (currentPlanet.name === 'sun') shadow.style.display = 'none';
+        zoom = { start: performance.now(), from: bigPlanet(), tutorialStep };
+    }
+
+    // Cross-fade to the real game, then bring in the menu
+    function finish() {
+        zoom.done = true;
+        screen.style.opacity = 0;
+        menu.style.transition = 'opacity 1s';
+        menu.style.opacity = 1;
+        menu.style.pointerEvents = '';
+        setTimeout(() => {
+            screen.remove();
+            if (zoom.tutorialStep !== null) startTutorial(zoom.tutorialStep);
+        }, 400);
     }
 
     if (hasSave) {
-        addButton('Continue', () => play(savedTutorialStep())); // resumes a part-finished tutorial
+        addButton(mainRow, 'Continue', () => play(savedTutorialStep())); // resumes a part-finished tutorial
     } else {
-        addButton('New game', () => { exitTutorial(); play(null); });
-        addButton('Tutorial', () => { material = 0; updateLabels(); play(0, true); });
+        addButton(mainRow, 'New game', () => { exitTutorial(); play(null); });
+        addButton(mainRow, 'Tutorial', () => { material = 0; updateLabels(); play(0, true); });
     }
-    addButton('View changelog', () => changelog.style.display = 'flex');
+    addButton(otherRow, 'Patch notes', showPatchNotes);
+    addButton(otherRow, 'Configure saves', showSaves);
 
-    // if (readSave()) addButton('Download save', downloadSave);
-    // if (readSave('_preUpdate')) addButton('Old save', downloadOldSave);
-    // addButton('Load save', loadSaveFile);
+    // Square credits button with the same @ icon as the game menu
+    const credits = addButton(otherRow, '', showCredits);
+    credits.dataset.square = 'yes';
+    const icon = document.querySelector('#creditsButton svg').cloneNode(true);
+    icon.style.cssText = 'width:40%; height:40%; fill:none; stroke:#fff; stroke-width:2';
+    credits.appendChild(icon);
 
-    screen.append(stars, planet, title, content);
+    screen.append(shadow, planet, title, content);
     document.body.appendChild(screen);
     resize();
+    requestAnimationFrame(frame);
     document.fonts.ready.then(() => { if (content.style.opacity !== '0') resize(); });
     window.addEventListener('resize', resize);
 })();
