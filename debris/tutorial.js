@@ -94,7 +94,10 @@ function afford(costKey, alreadyDone) {
 
 // Keeps a comet around for the comet steps
 function needComet() {
-    if (!tutorial.planet.comets.length && !tutorial.planet.crystals.length) spawnComet(tutorial.planet);
+    const planet = tutorial.planet;
+    if (planet.comets.length || planet.crystals.length) return;
+    spawnComet(planet);
+    tutorial.comet = planet.comets[planet.comets.length - 1];
 }
 
 const cometInView = () => tutorial.planet.comets.some(c => Math.hypot(c.currentX - 500, c.currentY - 500) < 420);
@@ -104,14 +107,16 @@ function riseTo(radius) { tutorial.riseGoal = radius; }
 
 // A tiny boost, so the ship sits just ahead of the newest satellite
 function tinyBoost() {
-    tutorial.planet.satellites[0].rotationSpeed = shipRotationSpeed; // so they don't drift apart
+    const satellite = tutorial.planet.satellites[0];
+    satellite.rotationSpeed = changeShipSpeed(satellite.radius - 12.5); // so they don't drift apart
     tutorial.boostFrames = Math.round(105 / boostSpeedAdd);
 }
 
 function autoFly() {
     if (tutorial.riseGoal) {
-        riseButtonHeld = targetRadius < tutorial.riseGoal;
-        if (!riseButtonHeld) tutorial.riseGoal = 0;
+        riseButtonHeld = targetRadius < tutorial.riseGoal - 2;
+        dropButtonHeld = targetRadius > tutorial.riseGoal + 2;
+        if (!riseButtonHeld && !dropButtonHeld) tutorial.riseGoal = 0;
     }
     if (tutorial.boostFrames > 0) {
         tutorial.boostFrames--;
@@ -227,6 +232,7 @@ const STEPS = [
     explain('We can automate\nthis collection\nusing Energy', { }),
 
     { text: () => visible('satellite') ? 'Hold SATELLITE to deploy it' : 'Deploy a satellite', at: onTop,
+      enter: () => riseTo(440), // the edge, where the collector should go
       point: 'satellite',
       tick: () => afford('satelliteCostMaterial', has('satellites')), done: () => has('satellites') },
     explain('Satellites store power', { enter: tinyBoost }),
@@ -247,6 +253,7 @@ const STEPS = [
     explain('Comets contain Crystals', { tick: needComet }),
 
     { text: 'Deploy another satellite', at: onTop, point: 'satellite',
+      enter: () => riseTo(200), // back to the middle
       tick: () => { needComet(); afford('satelliteCostMaterial', tutorial.planet.satellites.length > tutorial.start.satellites); },
       done: () => tutorial.planet.satellites.length > tutorial.start.satellites },
     { text: 'Now deploy a LASER\nnear the satellite', at: onTop, point: 'laserSatellite', enter: tinyBoost,
@@ -269,7 +276,7 @@ const STEPS = [
       point: () => visible('drillRate') ? 'drillRate' : 'drillUpgradeButton',
       tick: () => { if (drillLevel === tutorial.start.drillLevel && crystal < drillRateUpgradeCost) { crystal = drillRateUpgradeCost; updateLabels(); } },
       done: () => drillLevel > tutorial.start.drillLevel },
-    explain('Your drills now\nmine faster'),
+    explain('Your drills now\nmine faster', { enter: () => setTimeout(goHome, 400) }),
 
     explain('There are many more devices\nto deploy and discover', { }),
     explain('There are many more planets\nto probe and travel to', { }),
@@ -313,12 +320,15 @@ function placeText(box, { x, y, gap }, extra = 0) {
     );
 }
 
-// Removes comets that turn up before the tutorial is ready for them
-function clearEarlyComets() {
+// Removes every comet except the tutorial's own, for the whole tutorial
+function clearOtherComets() {
     const { planet, index } = tutorial;
-    if (index >= STEPS.findIndex(s => s.at === atComet) || !planet.comets.length) return;
-    planet.comets.forEach(c => c.graphic.destroy());
-    planet.comets = [];
+    // After a refresh, take over the saved comet
+    if (tutorial.comet === undefined && index >= STEPS.findIndex(s => s.at === atComet)) {
+        tutorial.comet = planet.comets[0];
+    }
+    planet.comets.filter(c => c !== tutorial.comet).forEach(c => c.graphic.destroy());
+    planet.comets = planet.comets.filter(c => c === tutorial.comet);
 }
 
 const deviceCount = () => Object.values(DEVICES).reduce((total, { list }) => total + tutorial.planet[list].length, 0);
@@ -333,7 +343,7 @@ function updateTutorial() {
     const step = STEPS[tutorial.index];
     tutorial.time += app.ticker.deltaMS / 1000;
     autoFly();
-    clearEarlyComets();
+    clearOtherComets();
 
     const devices = deviceCount();
     if (devices > tutorial.devices) setTimeout(goHome, 400); // lets the button finish first
@@ -414,7 +424,7 @@ function exitTutorial() {
     tutorial.valueBox.destroy({ children: true });
     tutorial.okBox.destroy({ children: true });
     tutorial.hand.remove();
-    riseButtonHeld = boostButtonHeld = false;
+    riseButtonHeld = dropButtonHeld = boostButtonHeld = false;
     tutorial = null;
     goHome();
     window.dispatchEvent(new Event('tutorialend'));

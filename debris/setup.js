@@ -2306,6 +2306,24 @@ returnButtons.forEach(button => {
   });
 });
 
+document.querySelectorAll('.configButton').forEach(button => {
+  button.addEventListener('pointerdown', () => {
+    if (!acceptingInput) return;
+    acceptingInput = false;
+
+    const oldMenu = activeMenu;
+    activeMenu = "configMenu";
+
+    resetCameraFocus(); // zooms back out when leaving the delete screen
+    menuFade();
+
+    setTimeout(() => {
+        switchMenu(oldMenu, activeMenu);
+        acceptingInput = true;
+    }, 200);
+  });
+});
+
 acceptingInput = true;
 const deviceMenuTwoButton = document.querySelectorAll('.deviceMenuTwoButton');
 
