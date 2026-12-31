@@ -187,6 +187,8 @@
         addChoice('Close', close, false);
     }
 
+    let spaceNeeded = 0;
+
     // Buttons sit halfway between the title and the planet
     function layout() {
         const tall = isTall();
@@ -196,8 +198,10 @@
         [...mainRow.children].forEach(button => sizeButton(button, true));
         [...otherRow.children].forEach(button => sizeButton(button, false));
 
-        const big = bigPlanet();
         const titleBottom = title.getBoundingClientRect().bottom;
+        // title, both button rows, the gap between them and some breathing room
+        spaceNeeded = titleBottom + mainRow.offsetHeight + otherRow.offsetHeight + 14 + innerHeight * 0.07;
+        const big = bigPlanet();
         content.style.top = `${titleBottom}px`;
         content.style.height = `${big.y - big.r - titleBottom}px`;
     }
@@ -207,10 +211,11 @@
         // Tall screens: wider than the screen, filling the bottom third
         if (isTall()) {
             const r = innerWidth * 1.5;
-            return { x: innerWidth / 2, y: innerHeight * 2 / 3 + r, r };
+            const top = Math.min(Math.max(innerHeight * 2 / 3, spaceNeeded), innerHeight * 0.92);
+            return { x: innerWidth / 2, y: top + r, r };
         }
         const r = innerWidth / 2 - 6; // 6px gap at each side
-        const top = Math.max(innerHeight * 0.65, innerHeight - r * 0.8);
+        const top = Math.min(Math.max(innerHeight * 0.65, innerHeight - r * 0.8, spaceNeeded), innerHeight * 0.92);
         return { x: innerWidth / 2, y: top + r, r };
     }
 
