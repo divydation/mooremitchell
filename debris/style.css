@@ -467,6 +467,10 @@ p {
     color: #2EBFA5;
 }
 
+.special {
+    color: #d338f2;
+}
+
 .playButton {
     width: 25vw;
     height: 10vw;

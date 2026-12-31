@@ -1257,6 +1257,30 @@ function spawnCrystal(comet, planetToSpawnOn) {
     });
 }
 
+function spawnMinedCrystal(drill, planetToSpawnOn) {
+    const crystalGraphic = new PIXI.Graphics();
+    crystalGraphic.beginFill(0xd336f2);
+    crystalGraphic.drawRect(-8, -8, 16, 16); 
+    crystalGraphic.endFill();
+
+    crystalGraphic.position.set(drill.x, drill.y);
+
+    crystalGraphic.visible = false;
+
+    planetScene.addChild(crystalGraphic);
+
+    planetToSpawnOn.crystals.push({
+        radius: cartesianToPolar(drill.x, drill.y).radius,
+        angle: cartesianToPolar(drill.x, drill.y).angle,
+        rotationSpeed: 0.1,
+        crystalAmount: 1,
+        timeInTractorBeam: 0,
+        wasMined: true,
+
+        graphic: crystalGraphic
+    });
+}
+
 
 function deployProbe() {
     price = 100;

@@ -639,7 +639,9 @@ app.ticker.add((delta) => {
 
             if (!c) continue;
 
-            
+            if (c.wasMined) {
+                c.radius += 0.6 - planet.gravityFactor;
+            }
 
             // Don't need to calculate crystals if ship isn't on this planet
             if (drawThisPlanet) {
@@ -979,31 +981,35 @@ app.ticker.add((delta) => {
                 
 
                 if (p.productionTimer >= targetSpawnTime) { 
-                // if (true) { 
+
                     p.productionTimer = 0; // Reset the timer
 
-                    const newMaterialGraphic = new PIXI.Sprite(materialTexture);
-                    newMaterialGraphic.anchor.set(0.5);
-                    drillPos = polarToCartesian(p.radius + 6, p.angle);
-                    newMaterialGraphic.position.set(drillPos.x, drillPos.y);
-                    newMaterialGraphic.visible = drawThisPlanet; // Hide if spawning on another planet
-                    materialContainer.addChild(newMaterialGraphic);
+                    if (planet.name == "purplePlanet" && Math.random() < 0.005) {
+                        spawnMinedCrystal(p, planet);
+                    } else {
+                        const newMaterialGraphic = new PIXI.Sprite(materialTexture);
+                        newMaterialGraphic.anchor.set(0.5);
+                        drillPos = polarToCartesian(p.radius + 6, p.angle);
+                        newMaterialGraphic.position.set(drillPos.x, drillPos.y);
+                        newMaterialGraphic.visible = drawThisPlanet; // Hide if spawning on another planet
+                        materialContainer.addChild(newMaterialGraphic);
 
-                    planet.materialsToCollect.push({
-                        radius: p.radius+6,
-                        angle: p.angle,
-                        rotation: 0,
-                        radiusChange: 0.6 - planet.gravityFactor,
-                        angleChange: 0,
-                        alpha: 1,
-                        timeInTractorBeam: 0,
-                        value: 1,
-                        refined: false,
-                        x: drillPos.x,
-                        y: drillPos.y,
+                        planet.materialsToCollect.push({
+                            radius: p.radius+6,
+                            angle: p.angle,
+                            rotation: 0,
+                            radiusChange: 0.6 - planet.gravityFactor,
+                            angleChange: 0,
+                            alpha: 1,
+                            timeInTractorBeam: 0,
+                            value: 1,
+                            refined: false,
+                            x: drillPos.x,
+                            y: drillPos.y,
 
-                        graphic: newMaterialGraphic
-                    });
+                            graphic: newMaterialGraphic
+                        });
+                    }
                 }
             }
 
