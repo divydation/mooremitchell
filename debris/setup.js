@@ -8,7 +8,7 @@ const app = new PIXI.Application({
     resolution: Math.min(window.devicePixelRatio || 1, 2),
     // resolution: 2,
     backgroundColor: 0x141414,
-    // antialias: true,
+    antialias: true,
 });
 
 app.ticker.maxFPS = 60;

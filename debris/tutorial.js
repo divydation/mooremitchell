@@ -233,6 +233,7 @@ const STEPS = [
 
     { text: () => visible('satellite') ? 'Hold SATELLITE to deploy it' : 'Deploy a satellite', at: onTop,
       enter: () => riseTo(440), // the edge, where the collector should go
+      waitForFlight: true,
       point: 'satellite',
       tick: () => afford('satelliteCostMaterial', has('satellites')), done: () => has('satellites') },
     explain('Satellites store power', { enter: tinyBoost }),
@@ -254,6 +255,7 @@ const STEPS = [
 
     { text: 'Deploy another satellite', at: onTop, point: 'satellite',
       enter: () => riseTo(200), // back to the middle
+      waitForFlight: true,
       tick: () => { needComet(); afford('satelliteCostMaterial', tutorial.planet.satellites.length > tutorial.start.satellites); },
       done: () => tutorial.planet.satellites.length > tutorial.start.satellites },
     { text: 'Now deploy a LASER\nnear the satellite', at: onTop, point: 'laserSatellite', enter: tinyBoost,
@@ -334,6 +336,14 @@ function clearOtherComets() {
 
 const deviceCount = () => Object.values(DEVICES).reduce((total, { list }) => total + tutorial.planet[list].length, 0);
 
+// Locks the satellite button while the ship is still flying to its new height
+function lockSatellite(locked) {
+    const button = document.getElementById('satellite');
+    button.style.pointerEvents = locked ? 'none' : '';
+    if (locked) button.dataset.waiting = 'yes'; // affordable.js fades it
+    else delete button.dataset.waiting;
+}
+
 function updateTutorial() {
     const { box, valueBox, okBox, planet } = tutorial;
     const onPlanet = view === 'planet' && currentPlanet === planet;
@@ -351,7 +361,9 @@ function updateTutorial() {
     tutorial.devices = devices;
     step.tick?.();
 
-    writeText(box, typeof step.text === 'function' ? step.text() : step.text);
+    const flying = Boolean(step.waitForFlight && (tutorial.riseGoal || Math.abs(flightRadius - targetRadius) > 3));
+    lockSatellite(flying);
+    writeText(box, flying ? 'Wait until you reach\nthe new orbit' : typeof step.text === 'function' ? step.text() : step.text);
     writeText(okBox, step.ok || 'OK >');
     okBox.visible = Boolean(step.info) && (step.ready?.() ?? true);
     box.visible = !step.hide?.();
@@ -363,7 +375,7 @@ function updateTutorial() {
 
     const stepFor = id => STEPS.findIndex(s => s.point === id);
     showValues(tutorial.index >= stepFor('drill') && tutorial.index < stepFor('satellite'));
-    moveHand(step);
+    moveHand(flying ? {} : step);
 
     if (step.info) {
         if (tutorial.clicked) goToStep(tutorial.index + 1);
@@ -421,6 +433,7 @@ function exitTutorial() {
     localStorage.removeItem(STEP_KEY);
     if (!tutorial) return;
     app.ticker.remove(updateTutorial);
+    lockSatellite(false);
     tutorial.box.destroy({ children: true });
     tutorial.valueBox.destroy({ children: true });
     tutorial.okBox.destroy({ children: true });
