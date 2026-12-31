@@ -246,7 +246,7 @@ const STEPS = [
       tick: () => afford('collectorCostMaterial', has('collectors')), done: () => has('collectors') },
     explain('With enough battery,\nit collects Material', {
         // Rise out of the collector's way
-        enter: () => { riseTo(Math.min(440, tutorial.planet.collectors[0].radius + 80)); } }),
+        enter: () => riseTo(200) }), // halfway
     explain('Placing them in high orbit\nmight be beneficial', { }),
 
     { text: 'This is a comet', at: atComet, tick: needComet, done: cometInView, delay: 4 },
@@ -260,6 +260,7 @@ const STEPS = [
       tick: () => { needComet(); afford('laserSatelliteCostMaterial', has('laserSatellites')); },
       done: () => has('laserSatellites') },
     explain('With enough battery,\nthe laser will beam the comet', {
+        enter: () => riseTo(320), // between halfway and the edge
         tick: () => { needComet(); superLaser(); },
         ready: () => has('crystals') || crystal > tutorial.start.crystal }),
 
