@@ -201,6 +201,17 @@ function moveHand(step) {
     tutorial.hand.style.top = `${box.top + box.height / 2 - height - lift * width * 0.375}px`;
 }
 
+function cometText() {
+    const c = tutorial.planet.comets[0];
+    if (!c) return 'This is a comet';
+    const topLeft = planetScene.toLocal(new PIXI.Point(0, 0));
+    const bottomRight = planetScene.toLocal(new PIXI.Point(app.screen.width, app.screen.height));
+    const offScreen = c.currentX < topLeft.x || c.currentX > bottomRight.x
+        || c.currentY < topLeft.y || c.currentY > bottomRight.y;
+    if (!offScreen) return 'This is a comet';
+    return c.currentX < 500 ? '< This is a comet' : 'This is a comet >';
+}
+
 // ---- The steps ----
 // text: string or function. at: position. done: moves on when true.
 // delay: pause after done. info: shows OK (once ready() is true, if given).
@@ -250,10 +261,10 @@ const STEPS = [
         enter: () => riseTo(200) }), // halfway
     explain('Placing them in high orbit\nmight be beneficial', { }),
 
-    { text: 'This is a comet', at: atComet, tick: needComet, done: cometInView, delay: 4 },
+    { text: cometText, at: atComet, tick: needComet, done: cometInView, delay: 4 },
     explain('Comets contain Crystals', { tick: needComet }),
 
-    { text: 'Deploy another satellite', at: onTop, point: 'satellite',
+    { text: 'Deploy another satellite', at: onTop, point: 'satellite', stayInMenu: true,
       enter: () => riseTo(200), // back to the middle
       waitForFlight: true,
       tick: () => { needComet(); afford('satelliteCostMaterial', tutorial.planet.satellites.length > tutorial.start.satellites); },
@@ -319,7 +330,7 @@ function placeText(box, { x, y, gap }, extra = 0) {
     const top = gap ? y - gap - height : y - height / 2;
     box.position.set(
         Math.max(topLeft.x + half, Math.min(bottomRight.x - half, x)),
-        Math.max(topLeft.y + 10, top)
+        Math.max(topLeft.y + 10, Math.min(bottomRight.y - height - 10, top))
     );
 }
 
@@ -357,13 +368,13 @@ function updateTutorial() {
     clearOtherComets();
 
     const devices = deviceCount();
-    if (devices > tutorial.devices) setTimeout(goHome, 400); // lets the button finish first
+    if (devices > tutorial.devices && !step.stayInMenu) setTimeout(goHome, 400); // lets the button finish first
     tutorial.devices = devices;
     step.tick?.();
 
     const flying = Boolean(step.waitForFlight && (tutorial.riseGoal || Math.abs(flightRadius - targetRadius) > 3));
     lockSatellite(flying);
-    writeText(box, flying ? 'Wait until you reach\nthe new orbit' : typeof step.text === 'function' ? step.text() : step.text);
+    writeText(box, flying ? '' : typeof step.text === 'function' ? step.text() : step.text);
     writeText(okBox, step.ok || 'OK >');
     okBox.visible = Boolean(step.info) && (step.ready?.() ?? true);
     box.visible = !step.hide?.();
