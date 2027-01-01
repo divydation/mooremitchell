@@ -26,8 +26,21 @@
 
     // Two short, low notes stepping down: "nope"
     function deniedSound() {
-        tone('triangle', 220, 200, 0.09, 0.18);
-        tone('triangle', 165, 140, 0.14, 0.18, 0.1);
+        tone('square', 392, 370, 0.09, 0.12);
+        tone('square', 294, 262, 0.16, 0.12, 0.11);
+    }
+
+    function cantAfford(id) {
+        if (upgrades[id]) return crystal < upgrades[id].cost;
+        if (DEVICES[id]) return material < currentPlanet[DEVICES[id].cost];
+        const crystalPrices = {
+            drillRate: () => drillRateUpgradeCost,
+            materialValue: () => materialValueUpgradeCost,
+            collectionRadiusUpgrade: () => collectionRadiusUpgradeCost,
+            boostSpeedUpgrade: () => boostSpeedUpgradeCost
+        };
+        if (crystalPrices[id]) return crystal < crystalPrices[id]();
+        return id === 'unlockButton' && energy < 100; // probe
     }
 
     function startCharge() {
@@ -40,7 +53,7 @@
         oscillator.frequency.setValueAtTime(110, now);
         oscillator.frequency.exponentialRampToValueAtTime(440, now + seconds);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.09, now + seconds);
+        gain.gain.linearRampToValueAtTime(0.15, now + seconds);
         oscillator.connect(gain).connect(Howler.masterGain);
         oscillator.start(now);
 
@@ -111,7 +124,7 @@
         if (!button) return;
         audio.resume();
         if (['riseButton', 'dropButton', 'boostButton'].includes(button.id)) return;
-        if (button.style.opacity === '0.4') return deniedSound(); // can't afford it
+        if (cantAfford(button.id)) return deniedSound();
         if (!button.classList.contains('holdButton')) return clickSound();
         startCharge();
         button.addEventListener('pointerleave', () => stopCharge(), { once: true });
